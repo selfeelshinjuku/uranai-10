@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>占いコンシェルジュ | selfeel</title>
+    <meta
+      name="description"
+      content="ミニふじくんが案内する、姓名判断・西洋星座・数秘・五行・血液型・好み診断を組み合わせた GitHub 完結版の占いコンシェルジュです。"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="app-header">
+        <div class="header-avatar-wrap greige-frame">
+          <img src="./assets/img/minifuji-fortune.png" alt="占い師ミニふじくん" class="header-avatar" />
+        </div>
+        <div class="header-copy">
+          <p class="header-kicker">MINI FUJI FORTUNE CONCIERGE</p>
+          <h1>占いコンシェルジュ</h1>
+          <p>ミニふじくんが、やさしく・本格的に・読んで楽しいリーディングをお届けします。</p>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- 1枚目カード -->
+        <section class="hero-card">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="hero-kicker">MINI FUJI FORTUNE CONCIERGE</p>
+              <h2>占いコンシェルジュ</h2>
+              <p class="hero-character">ミニふじくん</p>
+              <p class="hero-text">
+                こんにちは。<br />
+                予約コンシェルジュのミニふじくんです。<br />
+                ここでは特技の占いで、今のあなたについて占います。
+              </p>
+              <p class="hero-text">
+                基本気質、姓名判断から見た印象運、五行から見る体質ヒント、
+                美容と生活の整え方、今の追い風テーマ、ラッキーアクションまで表示します。
+              </p>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-image-frame greige-frame">
+                <img src="./assets/img/minifuji-fortune.png" alt="占い師ミニふじくん" class="hero-image" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2枚目カード -->
+        <section class="start-card">
+          <div class="start-head">
+            <div>
+              <p class="card-eyebrow">FORTUNE READING EXPERIENCE</p>
+              <h3>“いまのあなた”を読み解く占い体験。</h3>
+            </div>
+          </div>
+
+          <p class="start-description">
+            西洋星座・数秘術・姓名判断・五行・血液型・好みの傾向などから、
+            基本気質や体質・美容・生活アドバイスまでセルフィール新宿らしい占い体験をお楽しみください。
+          </p>
+
+          <div class="start-action-row">
+            <button id="startButton" class="primary-button">占いをはじめる</button>
+          </div>
+        </section>
+
+        <!-- 2ページ目：入力フォーム -->
+        <section id="formCard" class="form-card hidden">
+          <div class="form-head">
+            <div>
+              <p class="card-eyebrow">入力フォーム</p>
+              <h3>あなたのことを、教えてください</h3>
+            </div>
+            <p class="form-sub">
+              占いに必要な基本情報に加えて、今の気分や整え方の好みも少しだけ教えてくださいね。<br />
+              選択肢にピッタリの項目がない場合には、1番近いと思う項目を選んでください。
+            </p>
+          </div>
+
+          <div class="grid two">
+            <label><span>生年月日</span><input id="birthdate" type="date" /></label>
+            <label><span>性別</span><select id="gender"><option>女性</option><option>男性</option><option>その他</option></select></label>
+            <label><span>お名前</span><input id="name" type="text" placeholder="例：山田 花子" /></label>
+            <label><span>血液型</span><select id="bloodType"><option>A</option><option>B</option><option>O</option><option>AB</option></select></label>
+            <label><span>好きな色</span><select id="favoriteColor"><option>ネイビー</option><option>ブルー</option><option>グリーン</option><option>レッド</option><option>ピンク</option><option>イエロー</option><option>ホワイト</option><option>ゴールド</option><option>パープル</option><option>ベージュ</option><option>ブラック</option><option>シルバー</option></select></label>
+            <label><span>好きな食べ物</span><select id="favoriteFood"><option>フルーツ</option><option>スパイス系</option><option>パン・焼き菓子</option><option>ごはん・和食</option><option>お肉料理</option><option>サラダ・野菜</option><option>魚介</option><option>甘いもの</option><option>お茶・ハーブティー</option><option>コーヒー</option><option>スープ・汁物</option><option>発酵食品</option></select></label>
+            <label><span>落ち着く場所</span><select id="favoritePlace"><option>海</option><option>森・公園</option><option>家・自室</option><option>カフェ</option><option>温泉・スパ</option><option>夜景・都会</option><option>美術館・静かな施設</option><option>神社仏閣・パワースポット</option><option>ホテルラウンジ</option><option>本屋・図書館</option></select></label>
+            <label><span>最近の気分</span><select id="recentMood"><option>がんばり気味</option><option>少し疲れぎみ</option><option>切り替えたい</option><option>整えたい</option><option>新しい流れがほしい</option><option>気持ちを守りたい</option><option>前向きに進みたい</option></select></label>
+            <label><span>今ほしい状態</span><select id="wishState"><option>癒やし</option><option>元気</option><option>すっきり</option><option>安心</option><option>自信</option><option>ときめき</option><option>巡り感</option></select></label>
+            <label><span>今いちばん整えたいこと</span><select id="currentConcern"><option>睡眠リズム</option><option>冷え・巡り</option><option>胃の重さ・食べすぎ</option><option>肩首のこわばり</option><option>肌の乾き</option><option>むくみ</option><option>気分のもやつき</option><option>なんとなくのだるさ</option></select></label>
+            <label><span>休むときの理想</span><select id="restStyle"><option>ひとりで静かに過ごす</option><option>温めてゆるめる</option><option>しっかり寝て回復</option><option>身体を動かして切り替える</option><option>誰かと話して軽くなる</option></select></label>
+            <label><span>惹かれる香り</span><select id="scentPreference"><option>シトラス</option><option>フローラル</option><option>ハーブ</option><option>ウッディ</option><option>スパイス</option><option>無香料寄り</option></select></label>
+            <label><span>人との距離感</span><select id="socialMode"><option>ひとり時間多めが心地いい</option><option>少人数がいちばん落ち着く</option><option>その時々で自由に選びたい</option><option>会話で元気が出る</option></select></label>
+            <label><span>休日の過ごし方</span><select id="holidayStyle"><option>家で整える</option><option>カフェや街歩き</option><option>自然に触れる</option><option>美容メンテをする</option><option>学びや趣味に集中する</option><option>しっかり寝て回復する</option></select></label>
+          </div>
+
+          <div class="actions">
+            <button id="diagnoseButton" class="primary-button">この内容で占う</button>
+          </div>
+        </section>
+
+        <section id="resultCard" class="result-card hidden">
+          <div class="result-head">
+            <div class="result-head-text">
+              <p class="card-eyebrow">診断結果</p>
+              <h2 id="resultTitle">ミニふじくんからのリーディング</h2>
+              <p id="resultLead" class="result-lead"></p>
+            </div>
+            <img class="result-mini-fuji" src="./assets/img/minifuji-fortune.png" alt="ミニふじくん" />
+            <div id="resultChips" class="result-chips"></div>
+          </div>
+          <div id="resultContent"></div>
+
+          <div class="result-mini-fuji-bottom">
+            <img src="./assets/img/minifuji-fortune.png" alt="ミニふじくん" />
+            <p class="result-mini-fuji-message">今日もあなたの一日が、やわらかに輝きますように。</p>
+          </div>
+
+          <div class="result-footer">
+            <p class="result-footer-note">もう一度中身を変えて占う場合は、下のボタンを押してください。生年月日・性別・お名前・血液型はそのまま残し、それ以外の項目を初期状態に戻します。</p>
+            <button id="resetButton" class="primary-button reset-button" type="button">プロフィール以外をリセットする</button>
+          </div>
+
+          <div class="result-home-link">
+            <a href="https://selfeel.net/" target="_blank" rel="noopener noreferrer" class="home-link-button">
+              <span class="home-link-label">セルフィール新宿のホームページに戻る</span>
+              <span class="home-link-arrow">→</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="fortuneOverlay" class="fortune-overlay hidden" aria-live="polite" aria-busy="true">
+      <div class="fortune-overlay-inner">
+        <div class="orb-stage">
+          <div class="orb-background"></div>
+          <div class="orb-glow"></div>
+          <div class="orb-spark spark-1"></div>
+          <div class="orb-spark spark-2"></div>
+          <div class="orb-spark spark-3"></div>
+          <div class="orb-ring orb-ring-1"></div>
+          <div class="orb-ring orb-ring-2"></div>
+          <div class="orb-core"></div>
+          <div class="crystal-portrait-wrap greige-frame">
+            <img src="./assets/img/minifuji-fortune.png" alt="水晶を読み解くミニふじくん" class="crystal-zoom" />
+          </div>
+        </div>
+        <p class="fortune-overlay-title">水晶をリーディング中…</p>
+        <p id="fortuneOverlaySub" class="fortune-overlay-sub">星の位置、数字の流れ、名前の響きを順番に重ねています</p>
+        <div class="fortune-progress">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>
