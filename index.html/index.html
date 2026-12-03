@@ -1,1347 +1,1139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<base target="_top">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>セルフィール新宿・予約システム</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>占いコンシェルジュ | セルフィール新宿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
-:root {
---gold: #b8a07e;
---dark-gold: #8a7a66;
---bg-creme: #fdfaf5;
---text: #4a4a4a;
---line-green: #06C755;
+:root{
+  --bg:#f7f0e1;
+  --bg-soft:#f3ead6;
+  --card:#fffdf8;
+  --ink:#3d2f24;
+  --ink-soft:#6f5c4b;
+  --brown:#5b4636;
+  --brown-deep:#463527;
+  --brown-soft:#8a715c;
+  --gold:#e3b96f;
+  --gold-deep:#b98a3e;
+  --line:#d9c9a8;
+  --line-soft:#e8dcc2;
+  --chip:#fffaf0;
+  --chip-on:#5b4636;
+  --danger:#a4442f;
+  --radius:18px;
+  --shadow:0 10px 28px rgba(91,70,54,.10);
 }
-* { box-sizing: border-box;}
-html { scroll-behavior: smooth;}
-body {
-font-family: "Helvetica Neue", Arial, sans-serif;
-background-color: #f8f7f2;
-color: var(--text);
-padding: 10px;
-padding-bottom: 120px; /* 下部固定バー分の余白 */
-line-height: 1.6;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;
 }
-.container {
-max-width: 650px;
-margin: 0 auto;
-background: white;
-padding: 25px;
-border-radius: 20px;
-box-shadow: 0 10px 40px rgba(0,0,0,0.05);
-}
-h2 {
-text-align: center;
-color: var(--gold);
-border-bottom: 2px solid #f0ece4;
-padding-bottom: 15px;
-font-weight: 300;
-letter-spacing: 2px;
-margin-top: 0;
-}
-
-/* ===== ステップ表示 ===== */
-.steps-indicator {
-display: flex; align-items: center; justify-content: center;
-gap: 8px; margin-bottom: 20px; font-size: 0.88em;
-}
-.steps-indicator.stp {
-padding: 6px 14px; border-radius: 20px;
-background: #f0ece4; color: #999; font-weight: bold;
-}
-.steps-indicator.stp.on {
-background: var(--gold); color: white;
-}
-.steps-indicator.arrow { color: #ccc;}
-
-.section {
-margin-bottom: 24px;
-padding: 20px;
-border: 1px solid #f0ece4;
-border-radius: 15px;
-}
-.step-title {
-font-size: 1.05em;
-font-weight: bold;
-color: var(--dark-gold);
-margin-bottom: 14px;
-display: flex;
-align-items: center;
-}
-.step-badge {
-background: var(--gold);
-color: white;
-border-radius: 50%;
-width: 26px; height: 26px;
-display: inline-flex;
-justify-content: center;
-align-items: center;
-margin-right: 10px;
-font-size: 0.85em;
-flex-shrink: 0;
-}
-.q-note { font-size: 0.83em; color: #999; margin-bottom: 12px;}
-label { display:block; margin-bottom:6px; font-weight:bold; color:#777; font-size:0.83em;}
-input, select {
-width: 100%; padding: 13px;
-border: 1px solid #ddd; border-radius: 10px;
-margin-bottom: 12px; font-size: 16px;
-}
-.category-label {
-font-size: 0.76em; font-weight: bold;
-color: var(--dark-gold); letter-spacing: 1px;
-margin: 16px 0 6px; padding: 3px 10px;
-background: var(--bg-creme); border-radius: 6px;
-display: inline-block;
-}
-.category-label:first-child { margin-top: 0;}
-
-/* ===== コースカード ===== */
-.course-card {
-padding: 14px;
-border: 1px solid #ececec; margin-bottom: 8px;
-border-radius: 12px;
-border-left: 5px solid transparent;
-background: white;
-}
-.course-card.on {
-border-left-color: var(--gold);
-background: #f5ede0;
-border-color: #ddd0be;
-}
-.course-card.disabled {
-opacity: 0.45;
-background: #f4f4f4;
-}
-.course-name-row { display:flex; align-items:center; flex-wrap:wrap; gap:4px;}
-.course-name-row b { font-size: 1.0em;}
-.course-desc { font-size: 0.82em; color: #888; margin-top: 2px;}
-.course-point { font-size: 0.83em; color: #7aab8a; margin-top: 3px;}
-.ng-note { font-size: 0.8em; color: #c0392b; font-weight: bold; margin-top: 6px;}
-.age-note { font-size: 0.8em; color: #c0392b; font-weight: bold; margin-top: 6px;}
-
-/* ===== 時間チップ ===== */
-.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;}
-.chip {
-min-height: 48px;
-padding: 8px 14px;
-border: 1.5px solid #ddd; border-radius: 24px;
-background: white; color: var(--text);
-font-size: 0.95em; font-weight: bold;
-cursor: pointer; user-select: none;
-display: inline-flex; align-items: center; gap: 5px;
--webkit-tap-highlight-color: transparent;
-}
-.chip.chip-price { color: var(--gold);}
-.chip.chip-orig { color: #bbb; text-decoration: line-through; font-size: 0.82em; font-weight: normal;}
-.chip.chip-first { color: #d94040;}
-.chip.on {
-background: var(--gold); border-color: var(--gold); color: white;
-}
-.chip.on.chip-price,.chip.on.chip-first { color: white;}
-.chip.on.chip-orig { color: rgba(255,255,255,0.75);}
-.chip:active { transform: scale(0.97);}
-.course-card.disabled.chip { pointer-events: none;}
-
-.variant-note {
-margin-top: 10px; font-size: 0.85em; color: #6a5a4a;
-background: rgba(255,255,255,0.65);
-border-radius: 8px; padding: 8px 10px;
-display: none;
-}
-.course-card.on.variant-note { display: block;}
-
-/* ===== アップグレード提案 ===== */
-.upgrade-box {
-margin-top: 10px; padding: 10px 12px;
-background: #fff8ec; border: 1px dashed #d4b896;
-border-radius: 10px; font-size: 0.85em; color: #6a5a4a;
-display: none; align-items: center; flex-wrap: wrap; gap: 8px;
-}
-.course-card.on.upgrade-box.show { display: flex;}
-.upgrade-btn {
-padding: 8px 14px; min-height: 40px;
-border-radius: 20px; border: 1px solid var(--gold);
-background: var(--gold); color: white;
-font-size: 0.9em; font-weight: bold; cursor: pointer;
--webkit-tap-highlight-color: transparent;
-}
-.upgrade-btn:active { opacity: 0.85;}
-
-/* ===== バッジ ===== */
-.badge {
-display: inline-block;
-font-size: 0.67em; font-weight: bold;
-padding: 2px 7px; border-radius: 20px;
-white-space: nowrap; flex-shrink: 0;
-}
-.badge-popular { background: #e8453c; color: white;}
-.badge-first { background: #4a90d9; color: white;}
-.badge-value { background: #f5a623; color: white;}
-.badge-limited { background: #8e44ad; color: white;}
-.badge-selected { background: var(--dark-gold); color: white;}
-.badge-rec { background: #7aab8a; color: white;}
-
-/* ===== おすすめ欄 ===== */
-.rec-box {
-margin: 16px 0 6px;
-padding: 14px 16px;
-background: #f2f8f3;
-border: 1px solid #cfe3d2;
-border-radius: 12px;
-}
-.rec-title {
-font-weight: bold; color: #4e7a58; font-size: 0.95em; margin-bottom: 10px;
-}
-.rec-item {
-background: white; border: 1px solid #dde8dd; border-radius: 10px;
-padding: 10px 12px; margin-bottom: 8px;
-}
-.rec-item:last-child { margin-bottom: 0;}
-.rec-head { display: flex; align-items: flex-start; gap: 10px;}
-.rec-head .card-name-row { flex: 1; min-width: 0;}
-.rec-reason { font-size: 0.82em; color: #7aab8a; margin-top: 4px;}
-.rec-price { font-size: 0.85em; font-weight: bold; color: var(--gold); white-space: nowrap;}
-.rec-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px;}
-.rec-add-btn {
-padding: 9px 14px; min-height: 44px;
-border-radius: 22px; border: 1px solid #7aab8a;
-background: white; color: #4e7a58;
-font-size: 0.88em; font-weight: bold; cursor: pointer;
-white-space: nowrap; flex-shrink: 0;
--webkit-tap-highlight-color: transparent;
-}
-.rec-add-btn.on { background: #7aab8a; color: white;}
-.rec-add-btn:active { transform: scale(0.97);}
-
-/* ===== オプションカード ===== */
-.opt-card {
-padding: 12px 13px; min-height: 52px;
-background: #f7f4f0; border: 1px solid #ede8e0;
-border-left: 5px solid transparent;
-border-radius: 9px; margin-bottom: 6px;
-cursor: pointer;
-display: flex; align-items: flex-start;
-user-select: none;
--webkit-tap-highlight-color: transparent;
-}
-@media (hover: hover) {
-.opt-card:not(.on):hover { background: #f0ebe3; border-color: #d8cfc4;}
-}
-.opt-card.on {
-border-left-color: var(--dark-gold);
-background: #e8ddd0;
-border-color: #c8b89a;
-}
-.opt-card b { font-size: 0.93em;}
-.card-body { flex: 1; min-width: 0; pointer-events: none;}
-.card-name-row { display:block; line-height:1.5;}
-.time-price-row {
-display: flex; align-items: baseline;
-margin-top: 3px; font-size: 0.84em; max-width: 320px;
-}
-.time-col { color: #888; white-space: nowrap; min-width: 80px;}
-.price-col { text-align: right; flex: 1; font-weight: bold; padding-left: 6px;}
-.p-normal { color: var(--gold);}
-.p-first { color: #d94040;}
-.p-orig { color: #bbb; text-decoration: line-through; font-size: 0.85em; margin-right: 3px; font-weight: normal;}
-.desc-tag { font-size: 0.81em; color: #7aab8a; display: block; margin-top: 3px;}
-.opt-label {
-font-size:0.79em; font-weight:bold; color:var(--dark-gold);
-margin:16px 0 7px; padding:4px 12px;
-background:#f0ebe3; border-radius:6px;
-display:inline-block; border-left:3px solid var(--dark-gold);
+h1,h2,h3,.mincho{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 56px}
+.view{display:none}
+.view.active{display:block;animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .view.active{animation:none}
+  html{scroll-behavior:auto}
 }
 
-/* ===== 下部固定 合計バー ===== */
-.total-bar {
-position: fixed; left: 0; right: 0; bottom: 0;
-background: rgba(255,255,255,0.97);
-border-top: 1px solid #eaddca;
-box-shadow: 0 -4px 18px rgba(0,0,0,0.07);
-padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-z-index: 100;
+/* ---------- トップ ---------- */
+.hero{padding:34px 0 8px;text-align:center}
+.hero .salon{font-size:.78rem;letter-spacing:.34em;color:var(--gold-deep);font-weight:700;margin:0 0 10px}
+.hero h1{font-size:2.15rem;line-height:1.35;margin:0 0 6px;color:var(--brown-deep);font-weight:800}
+.hero .sub{margin:0;color:var(--ink-soft);font-size:.95rem}
+.hero-img{
+  margin:22px auto 0;width:min(360px,88vw);aspect-ratio:1/1;border-radius:28px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  background:radial-gradient(circle at 50% 34%,#fffdf8 0%,#f8edd2 62%,#f1e2c0 100%);
 }
-.total-bar-inner { max-width: 650px; margin: 0 auto;}
-.total-line {
-display: flex; justify-content: space-between; align-items: baseline;
-font-weight: bold; font-size: 1.02em; margin-bottom: 8px;
+.hero-img img{width:100%;height:100%;object-fit:contain;display:block;padding:10px}
+.greet{
+  margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 22px 18px;text-align:left;box-shadow:var(--shadow);position:relative;
 }
-.total-line.t-price { color: var(--dark-gold);}
-.bar-reason { font-size: 0.78em; color: #c0392b; text-align: center; margin-top: 6px; display: none;}
+.greet::before{
+  content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(45deg);
+  width:16px;height:16px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);
+}
+.greet .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.greet .who .avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;border:1px solid var(--line);flex:none;background:#f8edd2}
+.greet .who .avatar img{width:100%;height:100%;object-fit:contain;object-position:center}
+.greet .who b{font-family:"Shippori Mincho B1",serif;color:var(--brown-deep);font-size:1.02rem}
+.greet p{margin:0 0 .7em;font-size:.96rem}
+.greet p:last-child{margin-bottom:0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:13px 28px;border-radius:999px;border:1px solid var(--brown);
+  background:var(--brown);color:#fff;font-size:1rem;font-weight:700;letter-spacing:.04em;
+  text-decoration:none;transition:background .2s,transform .15s;width:100%;
+}
+.btn:hover{background:var(--brown-deep)}
+.btn:active{transform:scale(.985)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--brown-deep)}
+.btn.gold:hover{background:#d9ab55}
+.btn.ghost{background:transparent;color:var(--brown)}
+.btn.ghost:hover{background:#efe4cd}
+.btn.small{width:auto;min-height:44px;padding:9px 22px;font-size:.92rem}
+.cta-center{margin:26px 0 6px;text-align:center}
+.howto{margin-top:30px}
+.howto h2{font-size:1.18rem;color:var(--brown-deep);text-align:center;margin:0 0 14px}
+.howto-grid{display:grid;gap:10px}
+.howto-item{
+  display:flex;gap:14px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;
+}
+.howto-item .n{
+  flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg-soft);
+  border:1px solid var(--line);color:var(--brown);font-family:"Shippori Mincho B1",serif;
+  font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-top:2px;
+}
+.howto-item b{display:block;color:var(--brown-deep);font-size:.98rem;line-height:1.5}
+.howto-item span{font-size:.86rem;color:var(--ink-soft);line-height:1.65;display:block}
+.note{font-size:.8rem;color:var(--ink-soft);text-align:center;margin:20px 4px 0;line-height:1.7}
 
-/* ===== ボタン ===== */
-.btn-gold {
-display: block; width: 100%; padding: 16px;
-background: linear-gradient(135deg, #d4af37, #b8a07e);
-color: white; border: none; border-radius: 40px;
-font-size: 1.05em; font-weight: bold; cursor: pointer;
-box-shadow: 0 4px 14px rgba(184,160,126,0.3);
-transition: 0.2s; text-align: center; text-decoration: none;
--webkit-tap-highlight-color: transparent;
+/* ---------- フォーム ---------- */
+.progress-head{padding:26px 0 4px}
+.progress-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.progress-meta .step-label{font-family:"Shippori Mincho B1",serif;font-weight:700;color:var(--brown-deep);font-size:1.05rem}
+.progress-meta .step-count{font-size:.8rem;color:var(--ink-soft);letter-spacing:.12em}
+.progress-bar{height:8px;border-radius:99px;background:#eadfc6;overflow:hidden}
+.progress-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-deep));border-radius:99px;transition:width .4s ease;width:25%}
+.progress-dots{display:flex;gap:6px;margin-top:10px}
+.progress-dots span{flex:1;text-align:center;font-size:.72rem;color:var(--ink-soft);padding-top:2px}
+.progress-dots span.on{color:var(--brown-deep);font-weight:700}
+.step-panel{display:none}
+.step-panel.active{display:block;animation:fadeIn .4s ease both}
+.step-title{font-size:1.35rem;color:var(--brown-deep);margin:18px 0 2px;font-weight:700}
+.step-lead{color:var(--ink-soft);font-size:.92rem;margin:0 0 20px}
+.field{margin-bottom:26px}
+.field > label,.field .flabel{
+  display:block;font-weight:700;color:var(--brown-deep);font-size:.98rem;margin-bottom:10px;
 }
-.btn-gold:hover { opacity: 0.9;}
-.btn-gold:disabled {
-background: #ddd; color: #999; box-shadow: none; cursor: not-allowed;
+.field .flabel small{font-weight:400;color:var(--ink-soft);font-size:.8rem;margin-left:6px}
+input[type="text"]{
+  width:100%;min-height:52px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);font-size:1rem;color:var(--ink);font-family:inherit;
 }
-.btn-dark {
-display: block; width: 100%; padding: 15px;
-background: #4a4a4a; color: white; border: none; border-radius: 40px;
-font-size: 1em; font-weight: bold; cursor: pointer;
-transition: 0.2s; margin-bottom: 8px;
+input[type="text"]:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold-deep)}
+.birth-row{display:flex;gap:8px;align-items:center}
+.birth-row .birth-cell{display:flex;align-items:center;gap:6px}
+.birth-row .birth-cell.year{flex:1.5}
+.birth-row .birth-cell.month,.birth-row .birth-cell.day{flex:1}
+.birth-row input{text-align:center;padding-left:6px;padding-right:6px;font-size:1.08rem;letter-spacing:.06em}
+.birth-row .unit{font-weight:700;color:var(--brown);font-size:.92rem;flex:none}
+.field-hint{font-size:.8rem;color:var(--ink-soft);margin:8px 0 0;line-height:1.65}
+.name-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.name-row .sub-label{display:block;font-size:.78rem;font-weight:700;color:var(--brown-soft);margin-bottom:5px;letter-spacing:.08em}
+.err-inline{display:none;color:var(--danger);font-size:.86rem;font-weight:700;margin:10px 0 0}
+.err-inline.show{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--chip);color:var(--ink);font-size:.95rem;font-weight:500;line-height:1.4;
+  display:inline-flex;align-items:center;gap:8px;transition:all .15s;text-align:left;
 }
-.btn-dark:hover { opacity: 0.85;}
-.btn-line {
-display: flex; align-items: center; justify-content: center; gap: 8px;
-width: 100%; padding: 15px;
-background: var(--line-green); color: white; border: none; border-radius: 40px;
-font-size: 1em; font-weight: bold; cursor: pointer; text-decoration: none;
-box-shadow: 0 4px 12px rgba(6,199,85,0.25); transition: 0.2s; margin-bottom: 8px;
-}
-.btn-line:hover { opacity: 0.9;}
-.line-icon {
-width:24px; height:24px; background:white; border-radius:4px;
-display:flex; align-items:center; justify-content:center; font-size:0.95em; flex-shrink:0;
-}
-.btn-back {
-display: block; width: 100%; padding: 12px;
-background: white; color: var(--dark-gold);
-border: 1px solid var(--gold); border-radius: 40px;
-font-size: 0.93em; cursor: pointer; margin-top: 8px;
-}
+.chip:hover{border-color:var(--gold-deep)}
+.chip.sel{background:var(--chip-on);border-color:var(--chip-on);color:#fff;font-weight:700}
+.chip .dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(91,70,54,.25)}
+.chip.sel .dot{border-color:rgba(255,255,255,.6)}
+.chips.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.chips.grid .chip{justify-content:flex-start;border-radius:14px;padding:12px 14px}
+@media (max-width:380px){.chips.grid{grid-template-columns:1fr}}
+.err{display:none;color:var(--danger);font-size:.86rem;font-weight:700;margin:14px 0 0}
+.err.show{display:block}
+.step-nav{display:flex;gap:10px;margin-top:30px}
+.step-nav .btn{flex:1}
+.step-nav .btn.back{flex:0 0 118px}
 
-/* ===== STEP2 ===== */
-.summary-box {
-background: #faf9f5; padding: 16px; border-radius: 10px;
-border: 1px dashed #dcd8c0; margin-bottom: 12px;
-font-size: 0.92em; white-space: pre-wrap; color: #333;
+/* ---------- リーディング中 ---------- */
+.reading{padding:64px 0 40px;text-align:center}
+.crystal-stage{position:relative;width:210px;height:210px;margin:0 auto 8px}
+.crystal{
+  position:absolute;inset:38px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff8e6 0%,#f3d492 26%,#c99b52 58%,#8a6a35 100%);
+  box-shadow:0 0 44px rgba(227,185,111,.75),inset 0 -14px 26px rgba(91,70,54,.28);
+  animation:pulse 1.6s ease-in-out infinite;
 }
-.flow-note { font-size: 0.82em; color: #888; margin-bottom: 10px; line-height: 1.6;}
-.method-bar {
-display: block; font-size: 0.88em; font-weight: bold; color: white;
-background: var(--dark-gold); padding: 7px 14px; border-radius: 8px;
-margin: 16px 0 10px;
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.crystal::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 68% 76%,rgba(255,255,255,.4),transparent 46%)}
+.crystal-base{
+  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+  width:110px;height:20px;border-radius:50%;background:rgba(91,70,54,.22);filter:blur(3px);
 }
-.section-note { font-size:0.82em; color:#999; margin-bottom:10px;}
-.sec-c-inner { padding: 8px 4px;}
-.sheet-frame {
-width:100%; border:1px solid #eee; border-radius:12px;
-margin-top:10px; height:480px;
+.sparkle{position:absolute;color:var(--gold-deep);animation:twinkle 1.3s ease-in-out infinite;font-size:1.15rem;line-height:1}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.25) rotate(24deg)}}
+.reading .mini{width:118px;height:118px;border-radius:50%;object-fit:contain;object-position:center;border:2px solid var(--gold);margin:6px auto 0;display:block;animation:bob 2.2s ease-in-out infinite;background:#f8edd2}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){
+  .crystal,.reading .mini,.sparkle{animation:none}
 }
-.form-frame {
-width:100%; border:1px solid #eee; border-radius:12px;
-margin-top:10px; height:900px;
-}
+.reading h2{font-size:1.3rem;color:var(--brown-deep);margin:20px 0 4px}
+.reading .rmsg{color:var(--ink-soft);font-size:.95rem;min-height:1.9em;margin:0}
+.reading .rdots{margin-top:14px;color:var(--gold-deep);letter-spacing:.5em;font-size:.8rem}
 
-/* ===== 申込フォーム ===== */
-.f-label { display:block; font-size:0.86em; font-weight:bold; color:var(--dark-gold); margin:14px 0 6px;}
-.f-req { color:#c0392b; font-size:0.82em; margin-left:4px;}
-.f-row { display:flex; gap:8px;}
-.f-row > * { flex:1; min-width:0;}
-.f-note { font-size:0.78em; color:#999; margin-top:4px; line-height:1.5;}
-.f-radio { display:block; background:#faf9f5; border:1px solid #e5e0cd; border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:0.92em; cursor:pointer;}
-.f-radio input { margin-right:8px;}
-textarea.f-ta { width:100%; box-sizing:border-box; border:1px solid #ddd; border-radius:10px; padding:10px; font-size:0.95em; font-family:inherit;}
-.f-end { font-size:0.9em; color:#178a4c; margin-top:6px; font-weight:bold;}
-.f-warn { font-size:0.88em; color:#c0392b; font-weight:bold; margin-top:4px; line-height:1.5;}
-.f-full { width:100%; box-sizing:border-box;}
-.f-time { width:100%; box-sizing:border-box; margin-top:8px;}
-.f-err { background:#fdf0ee; border:1px solid #e8b4ac; color:#922b21; border-radius:10px; padding:10px 12px; font-size:0.88em; margin-top:12px; display:none;}
-.confirm-box { background:#faf9f5; padding:16px; border-radius:10px; border:1px dashed #dcd8c0; font-size:0.92em; white-space:pre-wrap; color:#333; margin-bottom:12px;}
-.loading-msg { text-align:center; color:#aaa; font-size:0.88em; padding:18px;}
-.error-msg { text-align:center; color:#e74c3c; font-size:0.88em; padding:18px;}
+/* ---------- 結果 ---------- */
+.result-head{padding:32px 0 6px;text-align:center}
+.result-head .from{font-size:.78rem;letter-spacing:.3em;color:var(--gold-deep);font-weight:700;margin:0 0 8px}
+.result-head h2{font-size:1.55rem;color:var(--brown-deep);margin:0 0 8px;line-height:1.45}
+.result-head p{color:var(--ink-soft);font-size:.93rem;margin:0}
+.summary-card{
+  margin:20px 0 6px;background:var(--brown);color:#fdf6e7;border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);
+}
+.summary-card .s-name{font-family:"Shippori Mincho B1",serif;font-size:1.2rem;font-weight:700;margin:0 0 12px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.summary-grid div{border-top:1px solid rgba(253,246,231,.28);padding-top:8px}
+.summary-grid dt{font-size:.72rem;letter-spacing:.14em;color:var(--gold);margin:0}
+.summary-grid dd{margin:2px 0 0;font-weight:700;font-size:.98rem}
+.rcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;margin-top:16px;box-shadow:var(--shadow);
+}
+.rcard .rnum{
+  display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.22em;
+  color:var(--gold-deep);font-weight:900;margin-bottom:6px;
+}
+.rcard h3{font-size:1.22rem;color:var(--brown-deep);margin:0 0 4px;line-height:1.5}
+.rcard .rsub{color:var(--brown-soft);font-size:.88rem;font-weight:700;margin:0 0 12px}
+.rcard p{margin:0 0 .85em;font-size:.96rem}
+.rcard p:last-child{margin-bottom:0}
+.rcard .tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.rcard .tag{
+  font-size:.78rem;font-weight:700;background:var(--bg-soft);border:1px solid var(--line-soft);
+  color:var(--brown);border-radius:999px;padding:4px 12px;line-height:1.6;
+}
+.mini-cols{display:grid;gap:10px;margin-top:4px}
+@media (min-width:560px){.mini-cols{grid-template-columns:1fr 1fr}}
+.mini-box{background:#fbf4e2;border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px}
+.mini-box b{display:block;color:var(--brown-deep);font-size:.9rem;margin-bottom:4px}
+.mini-box p{font-size:.9rem;margin:0}
+.lucky-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.lucky-swatch{
+  flex:1;min-width:140px;border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;background:#fbf4e2;
+}
+.lucky-swatch .sw{width:100%;height:38px;border-radius:8px;border:1px solid rgba(91,70,54,.2);margin-bottom:8px}
+.lucky-swatch b{color:var(--brown-deep);font-size:.92rem;display:block}
+.lucky-swatch span{font-size:.84rem;color:var(--ink-soft)}
+.one-word{
+  background:linear-gradient(160deg,#fffdf8,#f8edd2);border:1px solid var(--gold);
+  border-radius:var(--radius);padding:26px 22px;margin-top:16px;text-align:center;box-shadow:var(--shadow);
+}
+.one-word img{width:104px;height:104px;border-radius:50%;object-fit:contain;object-position:center;border:2px solid var(--gold);margin-bottom:10px;background:#f8edd2}
+.one-word h3{font-size:1.15rem;color:var(--brown-deep);margin:0 0 10px}
+.one-word p{font-size:.97rem;margin:0;text-align:left}
+.care-action{
+  background:var(--card);border:1px solid var(--gold);border-radius:var(--radius);
+  padding:24px 22px;margin-top:16px;box-shadow:var(--shadow);
+}
+.care-action .rnum{
+  display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.22em;
+  color:var(--gold-deep);font-weight:900;margin-bottom:6px;
+}
+.care-action h3{font-size:1.22rem;color:var(--brown-deep);margin:0 0 10px;line-height:1.5}
+.care-action .action-box{
+  background:#fbf4e2;border:1px solid var(--line-soft);border-radius:12px;
+  padding:16px 18px;margin:0 0 12px;
+}
+.care-action .action-box b{display:block;color:var(--brown-deep);font-size:1.02rem;margin-bottom:4px}
+.care-action .action-box p{font-size:.93rem;margin:0}
+.care-action p{margin:0 0 .85em;font-size:.96rem}
+.care-action p:last-child{margin-bottom:0}
+.affirmation{
+  background:linear-gradient(165deg,#5b4636,#463527);color:#fdf6e7;border-radius:var(--radius);
+  padding:28px 22px;margin-top:22px;box-shadow:var(--shadow);text-align:center;
+}
+.affirmation .rnum{font-size:.74rem;letter-spacing:.26em;color:var(--gold);font-weight:900}
+.affirmation h3{font-size:1.3rem;color:#fdf6e7;margin:6px 0 16px;line-height:1.5}
+.affirm-head{display:flex;gap:14px;align-items:center;text-align:left;margin-bottom:16px}
+.affirm-head img{width:64px;height:64px;border-radius:50%;object-fit:contain;object-position:center;background:#f8edd2;border:2px solid var(--gold);flex:none}
+.affirm-head p{margin:0;font-size:.9rem;line-height:1.75;color:#f3e8cf}
+.affirm-bubble{
+  position:relative;background:#fffdf8;color:var(--ink);border-radius:16px;
+  padding:22px 20px 14px;text-align:left;
+}
+.affirm-bubble::before{
+  content:"";position:absolute;top:-8px;left:38px;transform:rotate(45deg);
+  width:16px;height:16px;background:#fffdf8;
+}
+.affirm-bubble p{
+  font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:1.32rem;line-height:2.1;letter-spacing:.02em;margin:0 0 14px;color:var(--brown-deep);font-weight:600;
+}
+.affirm-count{
+  display:block;text-align:center;font-size:.84rem;font-weight:900;letter-spacing:.22em;
+  color:var(--gold-deep);border-top:1px dashed var(--line);padding-top:12px;margin-bottom:6px;
+}
+.affirmation .affirm-note{font-size:.88rem;color:#f3e8cf;margin:16px 0 0;line-height:1.8;text-align:left}
+.salon-bridge{
+  margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 22px;text-align:center;box-shadow:var(--shadow);
+}
+.salon-bridge h3{font-size:1.25rem;color:var(--brown-deep);margin:0 0 8px}
+.salon-bridge p{font-size:.93rem;color:var(--ink-soft);margin:0 0 18px;text-align:left}
+.salon-bridge .btns{display:grid;gap:10px}
+.result-foot{margin-top:22px;text-align:center}
+footer{padding:8px 18px 34px;text-align:center;color:var(--ink-soft);font-size:.76rem;line-height:1.8;max-width:680px;margin:0 auto}
 </style>
 </head>
 <body>
-<div class="container">
-<h2>セルフィール新宿・予約システム</h2>
 
+<!-- ================= トップ ================= -->
+<main class="wrap view active" id="view-home">
+  <section class="hero">
+    <p class="salon">SELFEEL SHINJUKU</p>
+    <h1>占いコンシェルジュ</h1>
+    <p class="sub">星座・数秘・姓名判断・五行・血液型から読む、<br>“いまのあなた”への、やさしいリーディング</p>
+    <div class="hero-img">
+      <img src="assets/minifuji-fortune.png" alt="水晶玉とタロットカードを前にした、占い師姿のミニふじくん" />
+    </div>
+    <div class="greet">
+      <div class="who">
+        <span class="avatar"><img src="assets/minifuji-fortune.png" alt="" /></span>
+        <b>ミニふじくんより</b>
+      </div>
+      <p>やあ、ようこそ。ぼくはセルフィール新宿の予約コンシェルジュ、ミニふじくん。じつはね、コンシェルジュのぼく、占いもできるんです。</p>
+      <p>毎日がんばっていると、からだや心の小さなサインって、つい後回しになりがち。ここでは生年月日やお名前、好きな色や今の気分から、あなたの基本気質や、今のあなたに合った整え方を、ひとつずつ丁寧に読み解いていくよ。</p>
+      <p>未来を当てるためだけの占いじゃなくて、自分を見つめて、そっと労わるきっかけになる時間にしたいな。読み終わったあと、少し肩の力が抜けていたらうれしいです。どうぞ気軽な気持ちで始めてみてね。</p>
+    </div>
+    <div class="cta-center">
+      <button class="btn" id="btn-start" type="button">占いをはじめる</button>
+    </div>
+  </section>
 
-<div class="steps-indicator">
-<span class="stp on" id="stp1">1 選ぶ</span>
-<span class="arrow">→</span>
-<span class="stp" id="stp2">2 確認・申込</span>
-</div>
+  <section class="howto">
+    <h2>占いの進み方</h2>
+    <div class="howto-grid">
+      <div class="howto-item"><span class="n">1</span><div><b>4つのステップで答える</b><span>基本情報・好み・今の状態・整え方。タップで選ぶだけ、全部で3分ほどです。</span></div></div>
+      <div class="howto-item"><span class="n">2</span><div><b>ミニふじくんが水晶でリーディング</b><span>星座・数秘術・姓名判断・五行・血液型の5つの視点を組み合わせて読み解きます。</span></div></div>
+      <div class="howto-item"><span class="n">3</span><div><b>結果は読み物仕立てで、最後に小さな労りアクションも</b><span>気質・数字・お名前の印象・体と気持ちの整え方・追い風テーマまで読み解き、締めに「今日のあなたへの、ちいさな労りアクション」を1つお渡しします。</span></div></div>
+    </div>
+    <p class="note">入力した内容はこのページの中だけで使われ、保存も送信もされません。<br>体や整え方のお話は、医療的な診断ではなく、日々を心地よく過ごすための「ヒント」としてお楽しみください。</p>
+  </section>
+</main>
 
-<!-- ======== STEP 1 ======== -->
-<div id="step1">
-<div class="section">
-<div class="step-title"><span class="step-badge">1</span>お客様情報をご入力ください（必須）</div>
-<div class="q-note">あなたに合ったコースをご提案するための質問です。性別・年齢に合わせて、選べるコースとオプションが変わります。</div>
-<select id="userStatus" onchange="renderAll()">
-<option value="">セルフィール新宿のご利用は？</option>
-<option value="はじめて">はじめて</option>
-<option value="2回目">2回目</option>
-<option value="3回目以上">3回目以上</option>
-</select>
-<input type="number" id="userAge" placeholder="年齢" min="1" max="99" oninput="renderAll()">
-<select id="gender" onchange="onGenderChange()">
-<option value="">性別を選択（必須）</option>
-<option value="男性">男性</option>
-<option value="女性">女性</option>
-</select>
-</div>
+<!-- ================= 入力フォーム ================= -->
+<main class="wrap view" id="view-form">
+  <div class="progress-head">
+    <div class="progress-meta">
+      <span class="step-label" id="progress-title">STEP 1　基本情報</span>
+      <span class="step-count" id="progress-count">1 / 4</span>
+    </div>
+    <div class="progress-bar"><i id="progress-fill"></i></div>
+    <div class="progress-dots">
+      <span data-dot="1" class="on">基本情報</span>
+      <span data-dot="2">好み</span>
+      <span data-dot="3">今の状態</span>
+      <span data-dot="4">整え方</span>
+    </div>
+  </div>
 
-<div class="section">
-<div class="step-title"><span class="step-badge">2</span>コースとオプションをお選びください</div>
-<label>※コースは複数選べます。時間はコースごとに1つお選びください（組み合わせできないコースはグレー表示になります）</label>
-<div id="courseList"><div class="loading-msg">性別を選択してください</div></div>
+  <!-- STEP1 -->
+  <section class="step-panel active" data-step="1">
+    <h2 class="step-title">まずは、あなたのこと</h2>
+    <p class="step-lead">星座と数秘術は生年月日から、お名前の印象は入力していただいた文字から読みます。お名前は、普段呼ばれているニックネームでも大丈夫です。気軽にどうぞ。</p>
+    <div class="field">
+      <span class="flabel" id="birth-label">生年月日</span>
+      <div class="birth-row" role="group" aria-labelledby="birth-label">
+        <span class="birth-cell year"><input type="text" id="birth-year" inputmode="numeric" autocomplete="bday-year" placeholder="1966" maxlength="4" aria-label="生まれた年" /><span class="unit">年</span></span>
+        <span class="birth-cell month"><input type="text" id="birth-month" inputmode="numeric" autocomplete="bday-month" placeholder="11" maxlength="2" aria-label="生まれた月" /><span class="unit">月</span></span>
+        <span class="birth-cell day"><input type="text" id="birth-day" inputmode="numeric" autocomplete="bday-day" placeholder="7" maxlength="2" aria-label="生まれた日" /><span class="unit">日</span></span>
+      </div>
+      <p class="field-hint">半角数字で、年・月・日の順に入力してください。</p>
+      <p class="err-inline" id="err-birth"></p>
+    </div>
+    <div class="field">
+      <span class="flabel">性別</span>
+      <div class="chips" id="chips-gender"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">お名前<small>ニックネームでも大丈夫です</small></span>
+      <div class="name-row">
+        <div><label class="sub-label" for="uname-sei">姓</label><input type="text" id="uname-sei" placeholder="例）山田" maxlength="12" autocomplete="off" /></div>
+        <div><label class="sub-label" for="uname-mei">名</label><input type="text" id="uname-mei" placeholder="例）花子" maxlength="12" autocomplete="off" /></div>
+      </div>
+      <p class="field-hint">※お名前の印象は、姓と名を合わせた文字の画数をもとに読み解きます。本名でなくても、その文字の響きで鑑定します。ニックネームの場合は、どちらか一方の欄だけでも大丈夫です。</p>
+    </div>
+    <div class="field">
+      <span class="flabel">血液型</span>
+      <div class="chips" id="chips-blood"></div>
+    </div>
+    <p class="err" id="err-1">入力が足りない項目があります。</p>
+    <div class="step-nav">
+      <button class="btn ghost back" type="button" data-back-home>もどる</button>
+      <button class="btn" type="button" data-next="2">次へ進む</button>
+    </div>
+  </section>
 
-<!-- あなたへのおすすめ（JSで表示） -->
-<div id="recArea"></div>
+  <!-- STEP2 -->
+  <section class="step-panel" data-step="2">
+    <h2 class="step-title">あなたの「好き」を教えて</h2>
+    <p class="step-lead">好きな色・食べ物・場所は、五行（木・火・土・金・水）のバランスを読む手がかりになります。直感で選んで大丈夫です。</p>
+    <div class="field">
+      <span class="flabel">好きな色</span>
+      <div class="chips" id="chips-color"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">好きな食べ物</span>
+      <div class="chips grid" id="chips-food"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">落ち着く場所</span>
+      <div class="chips grid" id="chips-place"></div>
+    </div>
+    <p class="err" id="err-2">色・食べ物・場所をそれぞれ1つずつ選んでください。</p>
+    <div class="step-nav">
+      <button class="btn ghost back" type="button" data-prev="1">もどる</button>
+      <button class="btn" type="button" data-next="3">次へ進む</button>
+    </div>
+  </section>
 
-<div id="optionWrap" style="display:none;">
-<div class="opt-label">＋ オプションを追加してカスタマイズできます（任意）</div>
-<div id="optionList"></div>
-</div>
-<div id="optionMsg"><div class="loading-msg">コースを選択するとオプションが表示されます</div></div>
-</div>
-</div>
+  <!-- STEP3 -->
+  <section class="step-panel" data-step="3">
+    <h2 class="step-title">今の状態はどう？</h2>
+    <p class="step-lead">ここ一週間くらいの感覚で選んでみてください。「がんばりすぎかも」と感じる日があっても大丈夫。その気持ちも含めて、今のあなたに吹く「追い風」と、やさしいケアの提案に使います。</p>
+    <div class="field">
+      <span class="flabel">最近の気分に近いもの</span>
+      <div class="chips grid" id="chips-mood"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">今、いちばんほしい状態</span>
+      <div class="chips grid" id="chips-want"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">今いちばん整えたいこと</span>
+      <div class="chips grid" id="chips-focus"></div>
+    </div>
+    <p class="err" id="err-3">3つの質問にそれぞれ1つずつ選んでください。</p>
+    <div class="step-nav">
+      <button class="btn ghost back" type="button" data-prev="2">もどる</button>
+      <button class="btn" type="button" data-next="4">次へ進む</button>
+    </div>
+  </section>
 
-<!-- ======== STEP 2 ======== -->
-<div id="step2" style="display:none;">
+  <!-- STEP4 -->
+  <section class="step-panel" data-step="4">
+    <h2 class="step-title">あなたの整え方</h2>
+    <p class="step-lead">休み方や香りの好みは、その人らしい回復のクセを教えてくれます。最後のステップです。</p>
+    <div class="field">
+      <span class="flabel">休むときの理想</span>
+      <div class="chips grid" id="chips-rest"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">惹かれる香り</span>
+      <div class="chips grid" id="chips-aroma"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">人との距離感</span>
+      <div class="chips grid" id="chips-distance"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">休日の過ごし方</span>
+      <div class="chips grid" id="chips-holiday"></div>
+    </div>
+    <p class="err" id="err-4">4つの質問にそれぞれ1つずつ選んでください。</p>
+    <div class="step-nav">
+      <button class="btn ghost back" type="button" data-prev="3">もどる</button>
+      <button class="btn gold" type="button" id="btn-fortune">この内容で占う</button>
+    </div>
+  </section>
+</main>
 
-<div class="section">
-<div class="step-title"><span class="step-badge">A</span>予約内容を確認する</div>
-<div class="flow-note">下の空き状況（B）で希望日時を確認してから、予約方法（C）に進んでください。</div>
-<div id="summaryText" class="summary-box"></div>
-<button class="btn-back" onclick="backStep1()">⬅ メニューを選び直す</button>
-</div>
+<!-- ================= リーディング中 ================= -->
+<main class="wrap view" id="view-reading">
+  <section class="reading">
+    <div class="crystal-stage" aria-hidden="true">
+      <span class="sparkle" style="top:6px;left:22px">✦</span>
+      <span class="sparkle" style="top:26px;right:14px;animation-delay:.4s">✦</span>
+      <span class="sparkle" style="bottom:44px;left:2px;animation-delay:.8s">✧</span>
+      <span class="sparkle" style="bottom:70px;right:26px;animation-delay:.2s">✧</span>
+      <span class="sparkle" style="top:0;right:64px;animation-delay:1s">✦</span>
+      <div class="crystal"></div>
+      <div class="crystal-base"></div>
+    </div>
+    <img class="mini" src="assets/minifuji-fortune.png" alt="リーディング中のミニふじくん" />
+    <h2>水晶リーディング中…</h2>
+    <p class="rmsg" id="reading-msg">星の配置を読み取っています</p>
+    <p class="rdots">● ● ●</p>
+  </section>
+</main>
 
-<div class="section">
-<div class="step-title"><span class="step-badge">B</span>空き状況を確認する</div>
-<div class="section-note">予約内容の合計時間が、希望日で空いているか確認してください。</div>
-<iframe class="sheet-frame" id="availFrame" src=""></iframe>
-</div>
+<!-- ================= 結果 ================= -->
+<main class="wrap view" id="view-result">
+  <section class="result-head">
+    <p class="from">MINI FUJI READING</p>
+    <h2 id="result-title">あなたのリーディング結果</h2>
+    <p>5つの視点を重ねて、やさしく読み解きました。気になるところから、温かい飲み物でも飲みながら、ゆっくりどうぞ。</p>
+  </section>
+  <div id="result-body"></div>
 
-<div class="section" style="padding: 24px 28px;">
-<div class="step-title"><span class="step-badge">C</span>予約を申し込む</div>
-<div class="sec-c-inner">
+  <section class="salon-bridge">
+    <h3>からだの声に気づいたら</h3>
+    <p>この鑑定で「ちょっと整えたいな」と感じたところは、あなたのからだがそっと送ってくれているサインかもしれません。からだの声に気づいたら、セルフィール新宿で整える時間もどうぞ。西新宿のプライベートサロンで、ボディケアやオイルマッサージ、フェイシャルなど、その日の状態に合わせたケアをご用意しています。無理のない範囲で、自分を労わる選択肢のひとつに加えてみてくださいね。</p>
+    <div class="btns">
+      <a class="btn" href="https://selfeel-2026.jimdofree.com/" target="_blank" rel="noopener">セルフィール新宿のサイトを見る</a>
+      <a class="btn gold" href="https://ws.formzu.net/sfgen/S30830921/" target="_blank" rel="noopener">予約フォームへ</a>
+    </div>
+  </section>
 
-<!-- 申込方法の選択（Cの先頭） -->
-<div id="methodChooser">
-<div class="flow-note" style="margin-bottom:6px;">お申し込み方法をお選びください。下のボタンで、それぞれの場所へ移動します。</div>
-<button class="btn-gold" style="width:100%;margin-bottom:8px;" onclick="jumpTo('secForm')">📋 申込フォームで申し込む</button>
-<button class="btn-line" id="chooserLineBtn" style="display:none;" onclick="jumpTo('secRepeat')">💬 LINEで申し込む（2回目以上の方）</button>
-<div class="flow-note" id="chooserLineNote" style="display:none;">※LINEでのお申し込みは、スマートフォンがおすすめです。</div>
-<div class="flow-note" id="chooserFirstNote" style="display:none;">※LINEでのご予約は、2回目以降の方のみとなります。はじめての方は申込フォームからお申し込みください。</div>
-</div>
+  <div class="result-foot">
+    <button class="btn ghost small" type="button" id="btn-retry">もう一度占う</button>
+  </div>
+  <p class="note">この結果はこのページを閉じると消えます。体や整え方のお話は、日々を心地よく過ごすためのヒントとしてのお話で、医療的な診断ではありません。気になることが続くときは、専門家に相談してみてくださいね。</p>
+</main>
 
-<!-- 申込フォーム（全員共通） -->
-<div id="secForm">
-<span class="method-bar">📋 申込フォームから申し込む</span>
-<div class="flow-note">
-コース・オプションは上の「A 予約内容」に自動で入ります。あとは希望日時とお客様情報を入力して送信するだけです。<br>
-送信後、サロンから「予約内容確認メール」が届きます。内容をご確認のうえ返信いただくと【予約完了】です。
-</div>
-
-<div id="formMain">
-<label class="f-label">ご予約日・第1希望の時間<span class="f-req">必須</span></label>
-<input type="date" id="w1Date" class="f-full" onchange="updEnds()">
-<select id="w1Time" class="f-time" onchange="updEnds()"></select>
-<div class="f-end" id="w1End"></div>
-<div class="f-warn" id="w1Warn"></div>
-<div class="f-note">※ご来店は、ご予約時間の5〜10分前にお願いいたします。最終施術開始 20:00／施術終了 22:00</div>
-
-<label class="f-label">第2希望（任意）</label>
-<input type="date" id="w2Date" class="f-full">
-<select id="w2Time" class="f-time" onchange="updEnds()"></select>
-<div class="f-end" id="w2End"></div>
-<div class="f-warn" id="w2Warn"></div>
-<label class="f-label">第3希望（任意）</label>
-<input type="date" id="w3Date" class="f-full">
-<select id="w3Time" class="f-time" onchange="updEnds()"></select>
-<div class="f-end" id="w3End"></div>
-<div class="f-warn" id="w3Warn"></div>
-<div class="f-note">※ほかの日時のご希望等は、備考欄にご記載ください。</div>
-
-<label class="f-label">お名前<span class="f-req">必須</span></label>
-<div class="f-row">
-<input type="text" id="fLastName" placeholder="姓">
-<input type="text" id="fFirstName" placeholder="名">
-</div>
-<label class="f-label">ふりがな<span class="f-req">必須</span></label>
-<div class="f-row">
-<input type="text" id="fLastKana" placeholder="せい">
-<input type="text" id="fFirstKana" placeholder="めい">
-</div>
-
-<label class="f-label">メールアドレス<span class="f-req">必須</span></label>
-<input type="email" id="fEmail" placeholder="メールアドレス" style="width:100%;box-sizing:border-box;">
-<div class="f-note">※サロンからの「予約内容確認メール」は selfeel_shinjuku@yahoo.co.jp からお送りします。受け取れるよう設定をご確認ください。入力ミスがないか、送信前の確認画面でもう一度ご確認いただけます。</div>
-
-<label class="f-label">電話番号<span class="f-req">必須</span></label>
-<input type="tel" id="fPhone" placeholder="090-0000-0000" style="width:100%;box-sizing:border-box;" oninput="fmtPhone(this)">
-<div class="f-note">※携帯・スマホなどの番号をご入力ください。</div>
-
-<label class="f-label">サロンからの連絡方法<span class="f-req">必須</span></label>
-<label class="f-radio"><input type="radio" name="fContact" value="メールのみ希望">メールのみ希望</label>
-<label class="f-radio"><input type="radio" name="fContact" value="電話・メール両方OK">電話・メール両方OK</label>
-<div class="f-note">※「メールのみ」のご希望でも、メールで確認ができない場合や、ご予約時間にご来店されない際は、お電話させていただきます。</div>
-
-<label class="f-label">備考欄1（任意）</label>
-<textarea class="f-ta" id="fNote1" rows="3" placeholder="ご希望・ご要望など"></textarea>
-<label class="f-label">備考欄2（任意）</label>
-<textarea class="f-ta" id="fNote2" rows="3" placeholder="ほかの日時のご希望など"></textarea>
-
-<input type="text" id="fWebsite" style="display:none;" tabindex="-1" autocomplete="off">
-<div class="f-err" id="formErr"></div>
-<button class="btn-gold" style="width:100%;margin-top:16px;" onclick="showConfirmForm()">入力内容を確認する →</button>
-</div>
-
-<div id="formConfirm" style="display:none;">
-<div class="flow-note">内容に間違いがないかご確認ください。よろしければ「この内容で送信する」を押してください。</div>
-<div class="confirm-box" id="confirmText"></div>
-<button class="btn-gold" style="width:100%;" id="submitBtn" onclick="submitForm()">この内容で送信する</button>
-<button class="btn-back" onclick="backToForm()">⬅ 入力に戻る</button>
-</div>
-
-<div id="formDone" style="display:none;">
-<div class="confirm-box" style="text-align:center;">
-<b>送信しました</b><br><br>
-サロンからの「予約内容確認メール」をお待ちください。<br>
-内容をご確認のうえ返信いただくと【予約完了】です。
-</div>
-<div class="flow-note">心配な方は、下の申込内容をスクリーンショットで保存しておくと安心です。画像として保存するボタンも使えます。</div>
-<div class="confirm-box" id="doneText"></div>
-<button class="btn-gold" style="width:100%;margin-bottom:8px;" onclick="makeImage()">申込内容を画像で保存する</button>
-<button class="btn-dark" onclick="copyDone()">📋 申込内容をコピーする</button>
-<div id="doneImgWrap" style="display:none;margin-top:12px;">
-<div class="flow-note">下の画像を長押しすると、写真に保存できます。</div>
-<img id="doneImg" style="width:100%;border:1px solid #e5e0cd;border-radius:10px;">
-</div>
-</div>
-
-<div id="formFail" style="display:none;">
-<div class="f-err" style="display:block;">送信できませんでした。お手数ですが、下のボタンで予約内容をコピーして、LINE（2回目以上の方）またはお電話（03-3365-2880）でお申し込みください。</div>
-<button class="btn-dark" onclick="doCopy()">📋 予約内容をコピーする</button>
-</div>
-</div>
-
-<!-- 2回目以上（LINE） -->
-<div id="secRepeat" style="display:none;">
-<span class="method-bar">💬 LINEで予約を申し込む</span>
-<div class="flow-note">
-① 下の緑のボタンをタップ（予約内容は自動で入ります）<br>
-② セルフィール新宿を送信先に選択<br>
-③ 予約希望日時・お名前などを入力して送信<br>
-</div>
-<a id="lineBtn" class="btn-line" href="#" target="_blank">
-<span class="line-icon">💬</span>LINEで予約内容を転送する
-</a>
-</div>
-
-<!-- はじめて（LINE案内なし） -->
-<div id="secFirst" style="display:none;">
-<div class="flow-note">※はじめての方は、上の申込フォームからお申し込みください（LINEでのご予約は2回目以降の方のみとなります）。</div>
-</div>
-
-</div>
-</div>
-</div>
-</div>
-
-<!-- ===== 下部固定 合計バー（STEP1のみ表示） ===== -->
-<div class="total-bar" id="totalBar">
-<div class="total-bar-inner">
-<div class="total-line">
-<span>合計 <span id="dispTime">0分</span></span>
-<span class="t-price">¥<span id="dispPrice">0</span></span>
-</div>
-<button class="btn-gold" id="goBtn" onclick="goStep2()">空き状況の確認へ進む →</button>
-<div class="bar-reason" id="barReason"></div>
-</div>
-</div>
+<footer>
+  占いコンシェルジュ｜セルフィール新宿<br>
+  星座・数秘術・姓名判断（簡易版）・五行・血液型によるエンターテインメント占いです。
+</footer>
 
 <script>
-// =====================================================
-// 設定
-// =====================================================
-// 新マスター（Apps Script）のURL。空のときは下の埋め込みサンプルデータで動きます。
-const GAS_URL_V2 = 'https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec';
+"use strict";
+/* ================= 選択肢データ ================= */
+var COLORS = [
+  {label:"ネイビー", el:"水", css:"#2c3e63"},
+  {label:"ブルー", el:"水", css:"#4a7fb5"},
+  {label:"グリーン", el:"木", css:"#5d8a5a"},
+  {label:"レッド", el:"火", css:"#b03a30"},
+  {label:"ピンク", el:"火", css:"#e39bb0"},
+  {label:"イエロー", el:"土", css:"#e3c34f"},
+  {label:"ホワイト", el:"金", css:"#f5f2ea"},
+  {label:"ゴールド", el:"土", css:"#c9a227"},
+  {label:"パープル", el:"水", css:"#6d5596"},
+  {label:"ベージュ", el:"土", css:"#d6bd93"},
+  {label:"ブラック", el:"水", css:"#2b2b2b"},
+  {label:"シルバー", el:"金", css:"#b9bec4"}
+];
+var FOODS = [
+  {label:"お寿司・海の幸", el:"水"},
+  {label:"お肉料理（焼肉・ステーキなど）", el:"火"},
+  {label:"麺類（ラーメン・パスタ・うどんなど）", el:"火"},
+  {label:"青菜・ハーブたっぷりのサラダ", el:"木"},
+  {label:"柑橘や酸味のきいた料理", el:"木"},
+  {label:"トマトなど赤い食材の料理", el:"火"},
+  {label:"スパイス香るカレー", el:"火"},
+  {label:"韓国料理・ピリ辛メニュー", el:"金"},
+  {label:"中華・元気の出る炒め物", el:"火"},
+  {label:"かぼちゃ・根菜のほっくり煮物", el:"土"},
+  {label:"ごはん・パン・やさしい甘み", el:"土"},
+  {label:"白身魚・大根など白い食材", el:"金"},
+  {label:"チーズ・ヨーグルト", el:"金"},
+  {label:"海藻・黒ごま・豆の料理", el:"水"}
+];
+var PLACES = [
+  {label:"海辺・波の音のそば", el:"水"},
+  {label:"川辺・湖など水辺", el:"水"},
+  {label:"森・木漏れ日の中", el:"木"},
+  {label:"お花畑・手入れされた庭園", el:"木"},
+  {label:"あたたかな灯りのカフェ", el:"火"},
+  {label:"にぎやかな街・マルシェ", el:"火"},
+  {label:"見晴らしのいい高台・丘", el:"土"},
+  {label:"自分の部屋・マイ空間", el:"土"},
+  {label:"神社・静かな境内", el:"金"},
+  {label:"美術館・静かな室内", el:"金"}
+];
+var GENDERS = ["女性","男性","その他・答えたくない"];
+var BLOODS = ["A型","B型","O型","AB型","わからない"];
+var MOODS = ["がんばりすぎかも","なんとなく疲れている","誰にも言えず抱え込み気味","気持ちがざわついている","頭の中がいっぱい","なんとなくモヤモヤ","モヤモヤが晴れない","少し寂しい・人恋しい","ゆるやかで穏やか","前向きで元気"];
+var WANTS = ["すっきり軽くなりたい","深くぐっすり眠りたい","自分を好きになりたい","気持ちを切り替えたい","人とのつながりを感じたい","自信を取り戻したい","静けさに包まれたい"];
+var FOCUSES = ["首・肩のこわばり","目の疲れ・頭の重さ","腰・背中の張り","脚のむくみ・だるさ","肌のゆらぎ・くすみ","眠りの浅さ","呼吸の浅さ・胸のつかえ","全身の疲労感"];
+var RESTS = ["とにかく眠る・横になる","温かいお風呂にゆっくり浸かる","自然の中でぼーっとする","好きな音楽・香りに浸る","大切な人とゆっくり話す"];
+var AROMAS = ["ラベンダー","ゆず・柑橘系","ヒノキ・森の香り","ローズ・花の香り","ユーカリ・ハーブ系","サンダルウッド・お香系"];
+var DISTANCES = ["一人の時間が多めが心地いい","少人数と深く付き合いたい","みんなでワイワイが好き","相手や場面で切り替えたい"];
+var HOLIDAYS = ["家でゆっくり過ごす","自然や温泉へ出かける","美味しいものを食べに行く","買い物・街歩きを楽しむ","趣味・推し活に没頭する","友人・家族と過ごす"];
 
-// 空き状況・予約フォーム・LINE（現行と同じ）
-const AVAIL_URL = "https://script.google.com/macros/s/AKfycbysmWbo5JHPRPMuAkdubDPMDeUEG4zn-aKuBjyUuCN3ix2S6F3C5HVlJhm1Xmeiddc/exec";
-const FORMZU_URL = "https://ws.formzu.net/sfgen/S967546633/";
-const LINE_URL = "https://lin.ee/pu5ytG2";
-
-// 埋め込みサンプルデータ（master-v2-sample.json と同じ内容）
-const SAMPLE_DATA = {"courses":[{"id":"C01","category":"ボディ","name":"メンズアロマ","gender":"男性","ageLimit":null,"desc":"定番のオイルマッサージを受けるなら","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":90,"price":12000,"firstPrice":0,"badge":"","note":"定番のオイルマッサージを受けるなら"},{"time":120,"price":14500,"firstPrice":0,"badge":"","note":"レギュラーサイズで全身をくまなく"},{"time":150,"price":17000,"firstPrice":0,"badge":"リピ","note":"リピート率1番の満足度が高いコース"},{"time":180,"price":20000,"firstPrice":0,"badge":"","note":"かなりお疲れならロングコースでしっかり"}]},{"id":"C02","category":"ボディ","name":"メンズリカバリー","gender":"男性","ageLimit":null,"desc":"メンズアロマの進化版（旧:筋膜オイル整体）","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":90,"price":17000,"firstPrice":0,"badge":"NEW","note":"メンズアロマの進化版（旧:筋膜オイル整体）"},{"time":120,"price":19500,"firstPrice":0,"badge":"NEW","note":"筋膜と脂肪ケアオイルと超音波施術で奥からほぐす"},{"time":150,"price":22000,"firstPrice":0,"badge":"NEW","note":"レギュラーサイズで全身をくまなく"},{"time":180,"price":25000,"firstPrice":0,"badge":"NEW","note":"かなりお疲れならロングコースで"}]},{"id":"C03","category":"ボディ","name":"メンズブースト","gender":"男性","ageLimit":49,"desc":"下半身の巡りを促し活力と精力アップに。","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":60,"price":12000,"firstPrice":10000,"badge":"","note":"下半身の巡りを促し活力と精力アップに。"},{"time":90,"price":14500,"firstPrice":12500,"badge":"","note":"レギュラーサイズ。オプションで上半身ケアも追加可"},{"time":120,"price":17000,"firstPrice":15000,"badge":"","note":"ロングコースで下半身強化。オプションで上半身あり。"}]},{"id":"C04","category":"ボディ","name":"SIXPAD 30","gender":"男性","ageLimit":null,"desc":"医療グレードＥＭＳで筋力強化　※同内容お得なオプション有","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":30,"price":8500,"firstPrice":0,"badge":"NEW","note":"医療グレードＥＭＳで筋力強化　※同内容お得なオプション有"}]},{"id":"C05","category":"ボディ","name":"足裏角質ケア","gender":"男性","ageLimit":null,"desc":"かかとを中心に足裏をなめらかに　※着衣","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":60,"price":8000,"firstPrice":0,"badge":"","note":"かかとを中心に足裏をなめらかに　※着衣"}]},{"id":"C06","category":"ボディ","name":"リラックスセット","gender":"男性","ageLimit":null,"desc":"整体とリフレクソロジーのセット。　※着衣","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":90,"price":9500,"firstPrice":0,"badge":"","note":"整体とリフレクソロジーのセット。　※着衣"},{"time":120,"price":11000,"firstPrice":0,"badge":"","note":"レギュラーサイズで全身をくまなく　※着衣"},{"time":150,"price":13500,"firstPrice":0,"badge":"","note":"お疲れがたまっているならロングコースで　※着衣"}]},{"id":"C07","category":"ボディ","name":"リラックス整体","gender":"男性","ageLimit":null,"desc":"バキバキしない整体でバランスを整える　※着衣","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":60,"price":7000,"firstPrice":0,"badge":"","note":"バキバキしない整体でバランスを整える　※着衣"},{"time":90,"price":10000,"firstPrice":0,"badge":"","note":"しっかりほぐして整えるなら長めのコースで　※着衣"}]},{"id":"C08","category":"ボディ","name":"リフレクソロジー","gender":"男性","ageLimit":null,"desc":"第2の心臓と云われる足裏からふくらはぎ施術　※着衣","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":60,"price":8000,"firstPrice":0,"badge":"","note":"第2の心臓と云われる足裏からふくらはぎ施術　※着衣"}]},{"id":"C09","category":"トータル","name":"メンズマックス","gender":"男性","ageLimit":null,"desc":"疲れがマックスな方に。頭顔体をケアするトータルケア","point":"","solo":false,"ngCategories":["トータル"],"limited":false,"variants":[{"time":120,"price":28000,"firstPrice":0,"badge":"","note":"疲れがマックスな方に。頭顔体をケアするトータルケア"},{"time":150,"price":30000,"firstPrice":0,"badge":"人気","note":"レギュラーサイズで効果を実感しやすい人気コース"},{"time":180,"price":32000,"firstPrice":0,"badge":"","note":"疲れもストレスもリセットしてじっくりケアするなら"}]},{"id":"C10","category":"トータル","name":"VIO脱毛アロマ","gender":"男性","ageLimit":null,"desc":"VIO脱毛とメンズアロマのセットで満足度も◎","point":"","solo":false,"ngCategories":["トータル"],"limited":false,"variants":[{"time":150,"price":26500,"firstPrice":0,"badge":"","note":"VIO脱毛とメンズアロマのセットで満足度も◎"},{"time":180,"price":29000,"firstPrice":0,"badge":"","note":"VIO3パーツ平均施術は、1時間～1時間30分程度"},{"time":210,"price":31500,"firstPrice":0,"badge":"","note":"VIO脱毛後残り時間がメンズアロマ施術です"},{"time":240,"price":34000,"firstPrice":0,"badge":"","note":"脱毛後しっかり身体もメンテするなら長めのコースを"}]},{"id":"C11","category":"フェイス","name":"ベーシックフェイシャル","gender":"男性","ageLimit":null,"desc":"毛穴汚れなど肌ケアの基本のコース","point":"","solo":false,"ngCategories":["フェイス"],"limited":false,"variants":[{"time":60,"price":8500,"firstPrice":0,"badge":"","note":"毛穴汚れなど肌ケアの基本のコース"}]},{"id":"C12","category":"フェイス","name":"スペシャルフェイシャル","gender":"男性","ageLimit":null,"desc":"肌ケア+シワたるみなど美顔器でケア","point":"","solo":false,"ngCategories":["フェイス"],"limited":false,"variants":[{"time":60,"price":12500,"firstPrice":0,"badge":"","note":"肌ケア+シワたるみなど美顔器でケア"}]},{"id":"C13","category":"フェイス","name":"ロイヤルフェイシャル","gender":"男性","ageLimit":null,"desc":"悩みやコンディションに合わせ高価格帯コスメでケア","point":"","solo":false,"ngCategories":["フェイス"],"limited":false,"variants":[{"time":60,"price":20000,"firstPrice":0,"badge":"","note":"悩みやコンディションに合わせ高価格帯コスメでケア"}]},{"id":"C14","category":"メンタル","name":"アートセラピー","gender":"男性","ageLimit":null,"desc":"簡単な描画を通して客観的に自分の本質を読み解く","point":"","solo":false,"ngCategories":["メンタル"],"limited":false,"variants":[{"time":60,"price":12500,"firstPrice":0,"badge":"","note":"簡単な描画を通して客観的に自分の本質を読み解く"}]},{"id":"C15","category":"メンタル","name":"アート＆クラフトセラピー","gender":"男性","ageLimit":null,"desc":"超簡単な描画と気分を上げるアロマグッズをつくる","point":"","solo":false,"ngCategories":["メンタル"],"limited":false,"variants":[{"time":60,"price":16000,"firstPrice":0,"badge":"","note":"超簡単な描画と気分を上げるアロマグッズをつくる"}]},{"id":"C16","category":"メンタル","name":"アート＆リラックスセット","gender":"男性","ageLimit":null,"desc":"心と体をときほぐすセルフィールならではのセット","point":"","solo":false,"ngCategories":["メンタル"],"limited":false,"variants":[{"time":180,"price":23500,"firstPrice":0,"badge":"","note":"心と体をときほぐすセルフィールならではのセット"}]},{"id":"C17","category":"メンタル","name":"アート＆メンズアロマ","gender":"男性","ageLimit":null,"desc":"心も体もまる裸になって自分をいたわる","point":"","solo":false,"ngCategories":["メンタル"],"limited":false,"variants":[{"time":180,"price":26000,"firstPrice":0,"badge":"","note":"心も体もまる裸になって自分をいたわる"}]},{"id":"C18","category":"メンタル","name":"アート＆ヘッドセラピー","gender":"男性","ageLimit":null,"desc":"心と頭をケアしてスッキリと明日を迎える","point":"","solo":false,"ngCategories":["メンタル"],"limited":false,"variants":[{"time":90,"price":16500,"firstPrice":0,"badge":"","note":"心と頭をケアしてスッキリと明日を迎える"}]},{"id":"C19","category":"ボディ","name":"リラックスセット","gender":"女性","ageLimit":null,"desc":"整体とリフレクソロジーのセット。　※足浴付","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":90,"price":9500,"firstPrice":0,"badge":"","note":"整体とリフレクソロジーのセット。　※足浴付"},{"time":120,"price":11000,"firstPrice":0,"badge":"リピ","note":"レギュラーサイズで全身をくまなく　※足浴付"},{"time":150,"price":13500,"firstPrice":0,"badge":"","note":"お疲れがたまっているならロングコースで　※足浴付"}]},{"id":"C20","category":"ボディ","name":"リラックス整体","gender":"女性","ageLimit":null,"desc":"バキバキしない整体でバランスを整える","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":60,"price":7000,"firstPrice":0,"badge":"","note":"バキバキしない整体でバランスを整える"},{"time":90,"price":10000,"firstPrice":0,"badge":"","note":"しっかりほぐして整えるなら長めのコースで"}]},{"id":"C21","category":"ボディ","name":"リフレクソロジー","gender":"女性","ageLimit":null,"desc":"第2の心臓と云われる足裏～ふくらはぎ施術　※足浴付","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":60,"price":8000,"firstPrice":0,"badge":"","note":"第2の心臓と云われる足裏～ふくらはぎ施術　※足浴付"}]},{"id":"C22","category":"ボディ","name":"足裏角質ケア","gender":"女性","ageLimit":null,"desc":"かかとを中心に足裏をなめらかに　※足浴付","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":60,"price":8000,"firstPrice":0,"badge":"","note":"かかとを中心に足裏をなめらかに　※足浴付"}]},{"id":"C23","category":"ボディ","name":"SIXPAD30","gender":"女性","ageLimit":null,"desc":"医療グレードEMSでフェムケア　※お得な同内容オプション有","point":"","solo":false,"ngCategories":[],"limited":false,"variants":[{"time":30,"price":8500,"firstPrice":0,"badge":"NEW","note":"医療グレードEMSでフェムケア　※お得な同内容オプション有"}]},{"id":"C24","category":"トータル","name":"シンデレラリラックス","gender":"女性","ageLimit":null,"desc":"フェイシャル+リフレク+整体トータルメンテ　※足浴付","point":"","solo":false,"ngCategories":["トータル"],"limited":false,"variants":[{"time":180,"price":22000,"firstPrice":20000,"badge":"人気","note":"フェイシャル+リフレク+整体トータルメンテ　※足浴付"}]},{"id":"C25","category":"トータル","name":"リトルシンデレラ","gender":"女性","ageLimit":null,"desc":"シンデレラリラックスの上位版で美脚へ導く　※足浴付","point":"","solo":false,"ngCategories":["トータル"],"limited":false,"variants":[{"time":120,"price":24000,"firstPrice":0,"badge":"","note":"シンデレラリラックスの上位版で美脚へ導く　※足浴付"},{"time":150,"price":26000,"firstPrice":0,"badge":"","note":"お疲れがたまってなら長めの時間でしっかり　※足浴付"}]},{"id":"C26","category":"トータル","name":"MDNAシンデレラ","gender":"女性","ageLimit":null,"desc":"MDNASKINで贅沢な顔ケアと整体+リフレク　※足浴付","point":"","solo":false,"ngCategories":["トータル"],"limited":false,"variants":[{"time":180,"price":43000,"firstPrice":0,"badge":"","note":"MDNASKINで贅沢な顔ケアと整体+リフレク　※足浴付"}]},{"id":"C27","category":"フェイス","name":"シンデレラフェイシャル","gender":"女性","ageLimit":null,"desc":"肌質やコンディションに合わせたコスメで美顔器ケア","point":"","solo":false,"ngCategories":["トータル","フェイス"],"limited":false,"variants":[{"time":60,"price":12500,"firstPrice":0,"badge":"","note":"肌質やコンディションに合わせたコスメで美顔器ケア"}]},{"id":"C28","category":"フェイス","name":"MDNAフェイシャル","gender":"女性","ageLimit":null,"desc":"MDNASKINコスメを贅沢に使う極上フェイシャル","point":"","solo":false,"ngCategories":["トータル","フェイス"],"limited":false,"variants":[{"time":60,"price":20000,"firstPrice":0,"badge":"","note":"MDNASKINコスメを贅沢に使う極上フェイシャル"}]},{"id":"C29","category":"メンタル","name":"アートセラピー","gender":"女性","ageLimit":null,"desc":"簡単な描画を通して客観的に自分の本質を読み解く","point":"","solo":false,"ngCategories":["メンタル"],"limited":false,"variants":[{"time":60,"price":12500,"firstPrice":0,"badge":"","note":"簡単な描画を通して客観的に自分の本質を読み解く"}]},{"id":"C30","category":"メンタル","name":"アート＆クラフトセラピー","gender":"女性","ageLimit":null,"desc":"超簡単な描画と気分を上げるアロマグッズをつくる","point":"","solo":false,"ngCategories":["メンタル"],"limited":false,"variants":[{"time":60,"price":16000,"firstPrice":0,"badge":"","note":"超簡単な描画と気分を上げるアロマグッズをつくる"}]},{"id":"C31","category":"メンタル","name":"アート＆リラックスセット","gender":"女性","ageLimit":null,"desc":"心と体をときほぐすセルフィールならではのセット","point":"","solo":false,"ngCategories":["トータル","メンタル"],"limited":false,"variants":[{"time":180,"price":23500,"firstPrice":0,"badge":"","note":"心と体をときほぐすセルフィールならではのセット"}]},{"id":"C32","category":"メンタル","name":"アート＆ヘッドセラピー","gender":"女性","ageLimit":null,"desc":"心と頭をケアしてスッキリと明日を迎える","point":"","solo":false,"ngCategories":["メンタル"],"limited":false,"variants":[{"time":90,"price":16500,"firstPrice":0,"badge":"NEW","note":"心と頭をケアしてスッキリと明日を迎える"}]}],"options":[{"id":"O01","name":"ヘッド&SIXPAD","gender":"男性","time":0,"price":4500,"firstPrice":0,"badge":"NEW","desc":"頭と目の疲れをケアしながら骨盤周辺も同時にメンテ","reason":"","targets":"all","recommendFor":null,"limited":false},{"id":"O02","name":"SIXPAD op.15","gender":"男性","time":0,"price":3500,"firstPrice":0,"badge":"NEW","desc":"施術効果と持続性UPに","reason":"","targets":["メンズアロマ","メンズリカバリー","メンズブースト","リラックスセット","リラックス整体","メンズマックス","VIO脱毛アロマ","ベーシックフェイシャル","スペシャルフェイシャル","ロイヤルフェイシャル","アート＆メンズアロマ","アート＆ヘッドセラピー"],"recommendFor":null,"limited":false},{"id":"O03","name":"SIXPAD op.30","gender":"男性","time":0,"price":6000,"firstPrice":0,"badge":"NEW","desc":"さらに筋トレをしっかり","reason":"","targets":["メンズアロマ","メンズリカバリー","リラックスセット","リラックス整体","メンズマックス","VIO脱毛アロマ","ベーシックフェイシャル","スペシャルフェイシャル","ロイヤルフェイシャル","アート＆メンズアロマ","アート＆ヘッドセラピー"],"recommendFor":null,"limited":false},{"id":"O04","name":"炭酸ヘッドセラピー","gender":"男性","time":0,"price":1500,"firstPrice":0,"badge":"リピ","desc":"パチパチ弾ける炭酸で頭皮ケアで頭と目の疲れにも◎","reason":"","targets":["メンズアロマ","SIXPAD 30","リラックスセット","リラックス整体","VIO脱毛アロマ","アート＆リラックスセット","アート＆メンズアロマ"],"recommendFor":null,"limited":false},{"id":"O05","name":"スペシャルヘッドセラピー","gender":"男性","time":0,"price":3500,"firstPrice":0,"badge":"","desc":"育毛発毛を促す美容液と電気ブラシでケア。頭と目、不眠にも","reason":"","targets":["メンズアロマ","メンズリカバリー","メンズブースト","SIXPAD 30","リラックスセット","リラックス整体","VIO脱毛アロマ","アート＆リラックスセット","アート＆メンズアロマ"],"recommendFor":null,"limited":false},{"id":"O06","name":"メンズエナジー","gender":"男性","time":0,"price":1500,"firstPrice":0,"badge":"人気","desc":"そけい部をしっかりほぐし陰嚢など精力UPの施術で翌朝⤴","reason":"","targets":["メンズアロマ","VIO脱毛アロマ","アート＆メンズアロマ"],"recommendFor":null,"limited":false},{"id":"O07","name":"プチフェイシャル","gender":"男性","time":0,"price":3500,"firstPrice":0,"badge":"","desc":"超基本の肌ケアとオールインワンクリーム仕上げ","reason":"","targets":["メンズアロマ","メンズリカバリー","メンズブースト","SIXPAD 30","リラックスセット","リラックス整体","VIO脱毛アロマ","アート＆リラックスセット","アート＆メンズアロマ","アート＆ヘッドセラピー"],"recommendFor":null,"limited":false},{"id":"O08","name":"背中スクラブ","gender":"男性","time":0,"price":1500,"firstPrice":0,"badge":"","desc":"洗いにくい背中をスクラブ洗浄。背中パックも追加もおすすめ","reason":"","targets":["メンズアロマ","メンズリカバリー","メンズマックス","VIO脱毛アロマ","アート＆メンズアロマ"],"recommendFor":null,"limited":false},{"id":"O09","name":"全身スクラブ","gender":"男性","time":0,"price":3500,"firstPrice":0,"badge":"","desc":"旧スクラブリンパケアをオプションVer.にして組み合わせ自在に","reason":"","targets":["メンズアロマ","メンズリカバリー","メンズマックス","VIO脱毛アロマ","アート＆メンズアロマ"],"recommendFor":null,"limited":false},{"id":"O10","name":"背中パック","gender":"男性","time":0,"price":3500,"firstPrice":0,"badge":"","desc":"背中のかゆみや肌荒れをヨーグルトパックですべすべ肌に","reason":"","targets":["メンズアロマ","メンズリカバリー","メンズマックス","VIO脱毛アロマ","アート＆メンズアロマ"],"recommendFor":null,"limited":false},{"id":"O11","name":"上半身アロマ","gender":"男性","time":0,"price":3500,"firstPrice":0,"badge":"","desc":"首～肩～背中もオイルケアする　※メンズブーストのみ対応","reason":"","targets":["メンズブースト"],"recommendFor":null,"limited":false},{"id":"O12","name":"ポイントアロマ","gender":"男性","time":0,"price":1500,"firstPrice":0,"badge":"","desc":"首・肩周辺のみオイルケア　※メンズブーストのみ対応","reason":"","targets":["メンズブースト"],"recommendFor":null,"limited":false},{"id":"O13","name":"延長10分","gender":"男性","time":10,"price":1500,"firstPrice":0,"badge":"","desc":"","reason":"","targets":"all","recommendFor":null,"limited":false},{"id":"O14","name":"延長20分","gender":"男性","time":20,"price":3000,"firstPrice":0,"badge":"","desc":"","reason":"","targets":"all","recommendFor":null,"limited":false},{"id":"O15","name":"※オプション検討中","gender":"男性","time":0,"price":0,"firstPrice":0,"badge":"","desc":"ご来店時に相談してお決めください","reason":"","targets":"all","recommendFor":null,"limited":false},{"id":"O16","name":"SIXPAD op.15","gender":"女性","time":0,"price":3500,"firstPrice":0,"badge":"NEW","desc":"施術効果と持続性UP！　骨盤を整えフェムケアに","reason":"","targets":["リラックスセット","リラックス整体","シンデレラリラックス","リトルシンデレラ","MDNAシンデレラ","シンデレラフェイシャル","MDNAフェイシャル","アート＆リラックスセット","アート＆ヘッドセラピー"],"recommendFor":null,"limited":false},{"id":"O17","name":"SIXPAD op.30","gender":"女性","time":0,"price":6000,"firstPrice":0,"badge":"NEW","desc":"お得に長い時間でしっかりと骨盤周辺とリンパ血流促進","reason":"","targets":["リラックスセット","リラックス整体","シンデレラリラックス","リトルシンデレラ","MDNAシンデレラ","シンデレラフェイシャル","MDNAフェイシャル","アート＆リラックスセット","アート＆ヘッドセラピー"],"recommendFor":null,"limited":false},{"id":"O18","name":"炭酸ヘッドセラピー","gender":"女性","time":0,"price":1500,"firstPrice":0,"badge":"リピ","desc":"パチパチ弾ける炭酸で頭皮ケアで頭と目の疲れにも◎","reason":"","targets":["リラックスセット","リラックス整体","SIXPAD30","シンデレラリラックス","リトルシンデレラ","MDNAシンデレラ","シンデレラフェイシャル","MDNAフェイシャル","アート＆リラックスセット"],"recommendFor":null,"limited":false},{"id":"O19","name":"スペシャルヘッドセラピー","gender":"女性","time":0,"price":3500,"firstPrice":0,"badge":"","desc":"育毛美髪を促す美容液と電気ブラシでケア。頭と目、不眠にも","reason":"","targets":["リラックスセット","リラックス整体","SIXPAD30","シンデレラリラックス","リトルシンデレラ","MDNAシンデレラ","シンデレラフェイシャル","MDNAフェイシャル","アート＆リラックスセット"],"recommendFor":null,"limited":false},{"id":"O20","name":"ホットリフレクソロジー","gender":"女性","time":0,"price":1500,"firstPrice":0,"badge":"人気","desc":"脚の冷えやむくみに温感ジェルをプラス。巡りを促す","reason":"","targets":["リラックスセット","リフレクソロジー","シンデレラリラックス","リトルシンデレラ","アート＆リラックスセット"],"recommendFor":null,"limited":false},{"id":"O21","name":"超音波レッグケア","gender":"女性","time":0,"price":3500,"firstPrice":0,"badge":"","desc":"ふくらはぎのハリむくみが辛いならおすすめ！","reason":"","targets":["リラックスセット","リフレクソロジー","シンデレラリラックス","リトルシンデレラ","MDNAシンデレラ","アート＆リラックスセット"],"recommendFor":null,"limited":false},{"id":"O22","name":"レイキヒーリング","gender":"女性","time":0,"price":3000,"firstPrice":0,"badge":"","desc":"オーラや心的ストレスをクリアにするスピリチュアル体験を","reason":"","targets":["リラックスセット","リラックス整体","リフレクソロジー","シンデレラリラックス","リトルシンデレラ","MDNAシンデレラ","アート＆リラックスセット"],"recommendFor":null,"limited":false},{"id":"O23","name":"延長10分","gender":"女性","time":10,"price":1500,"firstPrice":0,"badge":"","desc":"","reason":"","targets":"all","recommendFor":null,"limited":false},{"id":"O24","name":"延長20分","gender":"女性","time":20,"price":3000,"firstPrice":0,"badge":"","desc":"","reason":"","targets":"all","recommendFor":null,"limited":false},{"id":"O25","name":"※オプション検討中","gender":"女性","time":0,"price":0,"firstPrice":0,"badge":"","desc":"ご来店時に相談してお決めください","reason":"","targets":"all","recommendFor":null,"limited":false}],"ngPairs":[["MDNAシンデレラ","アート＆リラックスセット"],["MDNAシンデレラ","リフレクソロジー"],["MDNAシンデレラ","リラックスセット"],["MDNAシンデレラ","リラックス整体"],["VIO脱毛アロマ","アート＆メンズアロマ"],["VIO脱毛アロマ","メンズアロマ"],["VIO脱毛アロマ","メンズリカバリー"],["アート＆ヘッドセラピー","メンズアロマ"],["アート＆ヘッドセラピー","メンズマックス"],["アート＆ヘッドセラピー","メンズリカバリー"],["アート＆メンズアロマ","メンズアロマ"],["アート＆メンズアロマ","メンズリカバリー"],["アート＆リラックスセット","シンデレラリラックス"],["アート＆リラックスセット","リトルシンデレラ"],["アート＆リラックスセット","リフレクソロジー"],["アート＆リラックスセット","リラックスセット"],["アート＆リラックスセット","リラックス整体"],["シンデレラリラックス","リフレクソロジー"],["シンデレラリラックス","リラックスセット"],["シンデレラリラックス","リラックス整体"],["スペシャルフェイシャル","メンズマックス"],["ベーシックフェイシャル","メンズマックス"],["メンズアロマ","メンズマックス"],["メンズアロマ","メンズリカバリー"],["メンズマックス","メンズリカバリー"],["メンズマックス","リラックスセット"],["メンズマックス","リラックス整体"],["メンズマックス","ロイヤルフェイシャル"],["リトルシンデレラ","リフレクソロジー"],["リトルシンデレラ","リラックスセット"],["リトルシンデレラ","リラックス整体"],["リフレクソロジー","リラックスセット"],["リラックスセット","リラックス整体"]],"sets":[]};
-
-// =====================================================
-// 状態管理
-// =====================================================
-let masterData = { courses: [], options: [], ngPairs: [], sets: []};
-let selCourses = {}; // コースID → 選んだ時間（variants の番号）
-let selOptions = new Set(); // 選んだオプションID
-
-// =====================================================
-// 起動
-// =====================================================
-// コンシェルジュからの引き継ぎ（URLパラメータ）
-// 例： ?g=男性&st=はじめて&age=35&c=C01:1,C07:0&o=O01,O04
-function applyHandoff() {
-try {
-const q = new URLSearchParams(location.search);
-if (!q.get('g') && !q.get('c')) return;
-const g = q.get('g');
-let gv = '';
-if (g) {
-gv = (g === 'male') ? '男性' : (g === 'female') ? '女性' : g;
-const gel = document.getElementById('gender');
-if (gel && (gv === '男性' || gv === '女性')) { gel.value = gv; onGenderChange(); }
-}
-const st = q.get('st');
-if (st) { const sel = document.getElementById('userStatus'); if (sel) sel.value = st; }
-const age = parseInt(q.get('age')) || 0;
-if (age >= 10 && age <= 99) document.getElementById('userAge').value = age;
-let applied = 0;
-const cs = q.get('c');
-if (cs) {
-cs.split(',').forEach(function(part) {
-const kv = part.split(':');
-const course = masterData.courses.find(function(x) { return x.id === kv[0]; });
-if (!course) return;
-if (gv && course.gender && course.gender !== gv) return;
-const vi = parseInt(kv[1]) || 0;
-if (course.variants && course.variants[vi]) { selCourses[course.id] = vi; applied++; }
-});
-}
-const os = q.get('o');
-if (os) {
-os.split(',').forEach(function(oid) {
-const op = masterData.options.find(function(x) { return x.id === oid; });
-if (op) { selOptions.add(oid); applied++; }
-});
-}
-renderAll();
-if (applied > 0) {
-const note = document.createElement('div');
-note.className = 'warn-line';
-note.style.color = '#178a4c';
-note.textContent = 'コンシェルジュで選んだ内容を引き継ぎました。内容をご確認ください。';
-const s1 = document.getElementById('step1');
-s1.parentNode.insertBefore(note, s1.nextSibling);
-}
-} catch (e) { /* 引き継ぎに失敗しても通常表示にする */ }
-}
-
-window.onload = function() {
-document.getElementById('availFrame').src = AVAIL_URL;
-// テスト版：フォームズ埋め込みは使わない（内蔵フォームに置き換え）
-
-if (!GAS_URL_V2) {
-masterData = SAMPLE_DATA;
-renderAll();
-applyHandoff();
-return;
-}
-fetch(GAS_URL_V2)
-.then(function(r) { return r.json();})
-.then(function(data) {
-if (data.error) {
-document.getElementById('courseList').innerHTML =
-'<div class="error-msg">エラー: ' + data.error + '</div>';
-return;
-}
-masterData = data;
-renderAll();
-applyHandoff();
-})
-.catch(function() {
-document.getElementById('courseList').innerHTML =
-'<div class="error-msg">データ取得に失敗しました。再読み込みしてください。</div>';
-});
+/* ================= 星座 ================= */
+var ZODIAC = [
+  {name:"山羊座", from:[1,1], to:[1,19], el:"地", planet:"土星", key:"積み重ねる力",
+   text:"山羊座は、地のエレメントの中でも「頂上を目指して一歩ずつ登る」星座です。派手さよりも確実さを好み、決めたことを最後までやり切る粘り強さが最大の武器。周りからは落ち着いて見えますが、内側では常に次の目標を静かに組み立てている、計画上手な一面があります。",
+   strength:"責任感と継続力。時間を味方につけるのが上手で、年齢を重ねるほど魅力と信頼が増していくタイプです。",
+   care:"頑張りが体に出やすいので、首・肩・背中に力を溜め込みがち。休むことも予定に入れるくらいが、ちょうどいいバランスです。"},
+  {name:"水瓶座", from:[1,20], to:[2,18], el:"風", planet:"天王星", key:"自由な発想",
+   text:"水瓶座は、風のエレメントの中でも「常識の一歩先」を見ている星座です。人と同じであることより、自分らしい視点を大切にし、ふとした会話の中で周りの空気を軽く変えてしまう発想力の持ち主。マイペースに見えて、実は人の気持ちの機微にとても敏感です。",
+   strength:"独創性と公平な目線。誰に対してもフラットに接することができ、グループの中では自然と調整役になることも多いはず。",
+   care:"頭の回転が止まりにくいタイプ。情報から離れる時間を作ると、体も心もすっと軽くなります。"},
+  {name:"魚座", from:[2,19], to:[3,20], el:"水", planet:"海王星", key:"寄り添う感受性",
+   text:"魚座は、水のエレメントの深さをそのまま映したような星座です。人の気持ちを言葉になる前に感じ取る共感力に恵まれ、音楽や香り、雰囲気に心が大きく動きます。境界線がやわらかい分、周りの感情を自分のことのように受け取ってしまう繊細さも持ち合わせています。",
+   strength:"想像力と優しさ。誰かの痛みにそっと寄り添える力は、なかなか真似のできない才能です。",
+   care:"人の感情を抱え込みやすいので、一人でぼんやりする「放電」の時間が回復の鍵。温かい飲み物と静かな場所が味方です。"},
+  {name:"牡羊座", from:[3,21], to:[4,19], el:"火", planet:"火星", key:"始める勇気",
+   text:"牡羊座は、12星座のトップを走る火の星座。考えるより先に体が動く瞬発力と、「まずやってみよう」と言える勇気が魅力です。裏表のない素直さで周りを元気にする一方、夢中になるとつい走り続けてしまう頑張り屋さんでもあるようです。",
+   strength:"行動力とリーダーシップ。ゼロから物事を動かす場面でこそ、一番輝くタイプです。",
+   care:"頑張った日は、目元を温めたり、頭まわりをやさしくほぐしたりしてあげるのがおすすめ。深呼吸と首回りのケアで、ふっと力が抜けやすくなるかもしれません。"},
+  {name:"牡牛座", from:[4,20], to:[5,20], el:"地", planet:"金星", key:"味わう豊かさ",
+   text:"牡牛座は、地のエレメントの中でも「五感の豊かさ」を司る星座です。美味しいもの、良い香り、心地よい手触り——本当に良いものを見分ける審美眼に恵まれています。急がず自分のペースを守る姿は、周りに大きな安心感を与えます。",
+   strength:"忍耐力と審美眼。一度「これ」と決めたものへの愛情が深く、長く大切に育てていく力があります。",
+   care:"心地よさに敏感な分、体のこわばりにも気づきやすいはず。温めること、ほぐすことが回復の近道です。"},
+  {name:"双子座", from:[5,21], to:[6,21], el:"風", planet:"水星", key:"好奇心の翼",
+   text:"双子座は、風のエレメントらしく軽やかで知的な星座です。好奇心のアンテナが常に立っていて、新しい情報や人との会話からエネルギーを得ます。二つの視点を同時に持てる器用さがあり、場の空気を読んで話題を運ぶのがとても上手です。",
+   strength:"コミュニケーション力と適応力。どんな場所でも自分の居場所を作れる柔軟さが魅力です。",
+   care:"刺激が多い分、神経が休まりにくいことも。寝る前のスマホ時間を少し短くすると、眠りの質が変わってきます。"},
+  {name:"蟹座", from:[6,22], to:[7,22], el:"水", planet:"月", key:"守る優しさ",
+   text:"蟹座は、水のエレメントの中でも「身近な人を守る」ことに力を注ぐ星座です。大切な人の小さな変化にもすぐ気づく観察眼と、安心できる居場所を作る才能に恵まれています。外ではしっかり者でも、家に帰るとほっと素に戻れる、その切り替えが蟹座らしさです。",
+   strength:"包容力と記憶力。人の好みや記念日を覚えているような細やかな気配りが、信頼を集めます。",
+   care:"気持ちが胃腸や胸のあたりに出やすいタイプ。温かい食事と、安心できる人との時間が何よりの薬です。"},
+  {name:"獅子座", from:[7,23], to:[8,22], el:"火", planet:"太陽", key:"まっすぐな輝き",
+   text:"獅子座は、太陽を守護星に持つ火の星座。自分の人生の主役として堂々と生きる姿が周りを惹きつけます。褒められることで大きく伸びる素直さと、大切な人のためには全力で応援する面倒見の良さが同居している、情の厚いタイプです。",
+   strength:"表現力と存在感。人前に立つ場面や、誰かを引っ張る場面で自然と輝きます。",
+   care:"頑張りを見せたくない分、疲れを溜めてから気づくことも。背中や腰の張りは「休んで」のサインかもしれません。"},
+  {name:"乙女座", from:[8,23], to:[9,22], el:"地", planet:"水星", key:"整える丁寧さ",
+   text:"乙女座は、地のエレメントの中でも「細部を整える力」に長けた星座です。物事を分析し、より良く改善していくプロセスそのものに喜びを感じます。完璧を目指すあまり自分に厳しくなりがちですが、その丁寧さが周りの暮らしを確実に良くしています。",
+   strength:"分析力と実務能力。困ったときの「頼れる人」として名前が挙がりやすいタイプです。",
+   care:"考えごとが続く夜は、寝る前に明日のことをメモに書き出してみるのがおすすめ。頭の中がすっきりして、眠りに入りやすくなるかもしれません。"},
+  {name:"天秤座", from:[9,23], to:[10,23], el:"風", planet:"金星", key:"調和のセンス",
+   text:"天秤座は、風のエレメントの中でも「バランスと美しさ」を大切にする星座です。対立する意見の間に入って空気を整える社交性と、空間や装いを美しく整えるセンスに恵まれています。人に喜んでもらうことが、自分の喜びにも直結するタイプです。",
+   strength:"調整力と美的センス。誰といても居心地の良い空気を作れるのは、立派な才能です。",
+   care:"人に合わせ続けて疲れることも。自分の「好き」を優先する時間を、遠慮なくスケジュールに入れてあげてください。"},
+  {name:"蠍座", from:[10,24], to:[11,22], el:"水", planet:"冥王星", key:"深く愛する集中力",
+   text:"蠍座は、水のエレメントの中でも最も深いところまで潜っていく星座です。一度心を許した相手への情の深さは12星座随一で、物事の本質を見抜く洞察力にも恵まれています。表面は静かでも、内側では強い情熱と集中力が燃え続けています。",
+   strength:"洞察力と一途さ。中途半端を嫌い、極めることでしか得られない境地に辿り着けるタイプです。",
+   care:"感情を内に溜めやすいので、汗をかく・温まる・声に出すなど「外に出す」ケアが合っています。"},
+  {name:"射手座", from:[11,23], to:[12,21], el:"火", planet:"木星", key:"広い世界への憧れ",
+   text:"射手座は、火のエレメントの中でも「遠くへ向かう矢」のような星座です。知らない世界、知らない考え方に触れることで心が躍り、学んだことを誰かに伝えるのも大好き。束縛を嫌う自由さの裏には、真実をまっすぐ追い求める哲学者のような一面があります。",
+   strength:"楽観性と探求心。失敗を「経験」に変換するスピードが速く、周りの気持ちまで軽くしてくれます。",
+   care:"動き回る分、脚や腰に疲れが溜まりがち。旅の前後のケアを丁寧にすると、楽しさが長続きします。"},
+  {name:"山羊座", from:[12,22], to:[12,31], el:"地", planet:"土星", key:"積み重ねる力",
+   text:"山羊座は、地のエレメントの中でも「頂上を目指して一歩ずつ登る」星座です。派手さよりも確実さを好み、決めたことを最後までやり切る粘り強さが最大の武器。周りからは落ち着いて見えますが、内側では常に次の目標を静かに組み立てている、計画上手な一面があります。",
+   strength:"責任感と継続力。時間を味方につけるのが上手で、年齢を重ねるほど魅力と信頼が増していくタイプです。",
+   care:"頑張りが体に出やすいので、首・肩・背中に力を溜め込みがち。休むことも予定に入れるくらいが、ちょうどいいバランスです。"}
+];
+var ELEMENT_INFO = {
+  "火":{trait:"情熱と直感で動くエネルギー", text:"火のエレメントは、思い立ったときの瞬発力と、人を巻き込む明るさが持ち味と言われます。理屈より「心が動くかどうか」を大切にするため、好きなことへの集中力は抜群なようです。頑張りすぎたと感じたら、こまめに休息を挟むことが、長く心地よく輝くコツになりそうです。"},
+  "地":{trait:"五感と現実感覚の確かさ", text:"地のエレメントは、コツコツ積み上げる継続力と、心地よさを味わう五感の豊かさが持ち味です。変化より安定を好み、自分のペースを守ることで力を発揮します。体からのサインに気づきやすいので、早めのケアが実を結びやすいタイプです。"},
+  "風":{trait:"知性とコミュニケーションの軽やかさ", text:"風のエレメントは、情報と会話の中でエネルギーが巡るタイプと言われます。好奇心が広く、場の空気を読み替える柔軟さが魅力のようです。頭の回転が速い分、夜は考えごとが続きやすいかもしれません。意識的に「何も考えない時間」を作ってあげると、すっと整いやすくなりそうです。"},
+  "水":{trait:"感受性と共感の深さ", text:"水のエレメントは、気持ちの機微を感じ取る感受性と、人の心に寄り添う共感力が持ち味と言われます。雰囲気や香り、音に心が動きやすく、環境が整うと大きく回復しやすいようです。人の気持ちを受け取りやすい分、一人の静かな時間で心をゆったり休ませる習慣が大切になりそうです。"}
 };
 
-// =====================================================
-// ユーティリティ
-// =====================================================
-function norm(s) { return String(s || '').replace(/\s+/g, '').trim();}
-function yen(n) { return '¥' + (parseInt(n) || 0).toLocaleString();}
-
-function fmt(min) {
-const m = parseInt(min) || 0;
-if (!m) return '0分';
-const h = Math.floor(m / 60), r = m % 60;
-return h && r? h + '時間' + r + '分': h? h + '時間': r + '分';
-}
-
-function isFirst() {
-return document.getElementById('userStatus').value === 'はじめて';
-}
-
-// 初回価格が使える場合はその価格、なければ通常価格
-function effPrice(item) {
-if (isFirst() && item.firstPrice && item.firstPrice > 0 && item.firstPrice < item.price) {
-return item.firstPrice;
-}
-return item.price || 0;
-}
-function hasFirstPrice(item) { return effPrice(item)!== (item.price || 0);}
-
-function mkBadge(v) {
-const n = norm(v);
-if (n === '人気') return '<span class="badge badge-popular">🔥 人気No.1</span>';
-if (n === 'リピ') return '<span class="badge badge-first">👋 リピNo.1</span>';
-if (n === 'NEW') return '<span class="badge badge-value">⭐ NEW!</span>';
-return '';
-}
-function limitedBadge() { return '<span class="badge badge-limited">期間限定</span>';}
-
-function priceHtml(item) {
-if (hasFirstPrice(item)) {
-return '<span class="p-orig">' + yen(item.price) + '</span>'
-+ '<span class="p-first">✨ ' + yen(item.firstPrice) + '</span>';
-}
-return '<span class="p-normal">' + yen(item.price) + '</span>';
-}
-
-function courseById(id) {
-return masterData.courses.find(function(c) { return c.id === id;}) || null;
-}
-function getSelCourseList() {
-return Object.keys(selCourses).map(courseById).filter(Boolean);
-}
-function getSelVariant(course) {
-const i = selCourses[course.id];
-return (i === undefined)? null: course.variants[i];
-}
-function getSelOptionList() {
-return masterData.options.filter(function(o) { return selOptions.has(o.id);});
-}
-
-// =====================================================
-// 組み合わせ判定
-// =====================================================
-// 2つのコースが組み合わせ不可かどうか
-function isNgPair(a, b) {
-// 単独コース：他のコースと組み合わせ不可
-if (a.solo || b.solo) return true;
-// 同時NGカテゴリ：相手のカテゴリがNGリストに入っているか
-if ((a.ngCategories || []).map(norm).includes(norm(b.category))) return true;
-if ((b.ngCategories || []).map(norm).includes(norm(a.category))) return true;
-// 組み合わせNGペア（名前同士）
-const an = norm(a.name), bn = norm(b.name);
-return (masterData.ngPairs || []).some(function(p) {
-const x = norm(p[0]), y = norm(p[1]);
-return (x === an && y === bn) || (x === bn && y === an);
-});
-}
-
-// コースが「年齢上限」で選べないかどうか
-function isAgeOver(course) {
-const age = parseInt(document.getElementById('userAge').value) || 0;
-return course.ageLimit!== null && course.ageLimit!== undefined && age > 0 && age > course.ageLimit;
-}
-
-// コースの無効理由を返す（'' なら選べる）
-// kind: 'age' | 'ng' | ''
-function courseBlock(course) {
-if (selCourses[course.id]!== undefined) return { kind: '', msg: ''}; // 選択中は常に解除できる
-if (isAgeOver(course)) {
-return { kind: 'age', msg: course.ageLimit + '歳までのコースです'};
-}
-const sel = getSelCourseList();
-for (const s of sel) {
-if (isNgPair(course, s)) return { kind: 'ng', msg: '組み合わせできません'};
-}
-return { kind: '', msg: ''};
-}
-
-// オプションが選択中のコースに付けられるかどうか
-function optionApplies(o) {
-if (o.targets === 'all') return true;
-const targets = (o.targets || []).map(norm);
-return getSelCourseList().some(function(c) {
-return targets.includes(norm(c.name)) || targets.includes(norm(c.category));
-});
-}
-
-// オプションが「おすすめ」に当たるかどうか
-// recommendFor が設定されていればそれで判定、未設定なら targets で判定
-function optionRecommended(o) {
-const list = (o.recommendFor && o.recommendFor.length)? o.recommendFor: o.targets;
-if (list === 'all') return true;
-if (!Array.isArray(list)) return false;
-const targets = list.map(norm);
-return getSelCourseList().some(function(c) {
-return targets.includes(norm(c.name)) || targets.includes(norm(c.category));
-});
-}
-
-// =====================================================
-// 描画
-// =====================================================
-function onGenderChange() {
-selCourses = {};
-selOptions = new Set();
-renderAll();
-}
-
-function renderAll() {
-const gender = document.getElementById('gender').value;
-const clist = document.getElementById('courseList');
-const recArea = document.getElementById('recArea');
-const oWrap = document.getElementById('optionWrap');
-const olist = document.getElementById('optionList');
-const oMsg = document.getElementById('optionMsg');
-
-if (!gender) {
-clist.innerHTML = '<div class="loading-msg">性別を選択してください</div>';
-recArea.innerHTML = '';
-oWrap.style.display = 'none';
-oMsg.style.display = 'block';
-oMsg.innerHTML = '<div class="loading-msg">コースを選択するとオプションが表示されます</div>';
-updTotal();
-return;
-}
-
-// 選べなくなったオプションは選択を外す
-getSelOptionList().forEach(function(o) {
-const og = norm(o.gender);
-if ((og!== '共通' && og!== '全員' && og!== norm(gender)) ||!optionApplies(o)) {
-selOptions.delete(o.id);
-}
-});
-
-// ---- コース描画 ----
-clist.innerHTML = '';
-let lastCat = null;
-
-// 表示順：カテゴリの塊ごとに並べる。
-// カテゴリ順は「並び順」の最小値があるカテゴリはその値で、無いカテゴリは
-// ボディ→トータル→フェイシャル→メンタル の順。カテゴリ内は並び順→一覧の順。
-const CAT_ORDER = ['ボディ', 'トータル', 'フェイス', 'メンタル'];
-const catMinSort = {};
-masterData.courses.forEach(function(c) {
-const sv = (typeof c.sort === 'number' && c.sort > 0) ? c.sort : null;
-if (sv !== null && (catMinSort[c.category] === undefined || sv < catMinSort[c.category])) catMinSort[c.category] = sv;
-});
-function catRank(cat) {
-if (catMinSort[cat] !== undefined) return catMinSort[cat];
-const ci = CAT_ORDER.indexOf(cat);
-return 10000 + (ci >= 0 ? ci : 99);
-}
-const dispCourses = masterData.courses.map(function(c, i) { return { c: c, i: i }; })
-.filter(function(x) {
-const cg = norm(x.c.gender);
-return cg === '共通' || cg === '全員' || cg === norm(gender);
-})
-.sort(function(a, b) {
-const ra = catRank(a.c.category), rb = catRank(b.c.category);
-if (ra !== rb) return ra - rb;
-const sa = (typeof a.c.sort === 'number' && a.c.sort > 0) ? a.c.sort : 1000000 + a.i;
-const sb = (typeof b.c.sort === 'number' && b.c.sort > 0) ? b.c.sort : 1000000 + b.i;
-if (sa !== sb) return sa - sb;
-return a.i - b.i;
-})
-.map(function(x) { return x.c; });
-
-dispCourses.forEach(function(c) {
-
-if (c.category!== lastCat) {
-const lbl = document.createElement('div');
-lbl.className = 'category-label';
-lbl.textContent = c.category;
-clist.appendChild(lbl);
-lastCat = c.category;
-}
-
-const isSel = selCourses[c.id]!== undefined;
-const block = courseBlock(c);
-const card = document.createElement('div');
-card.className = 'course-card' + (isSel? ' on': '') + (block.kind? ' disabled': '');
-
-// バッジ（時間ごとのバッジを重複なしで集める）＋期間限定
-let badges = '';
-const seenBadge = {};
-c.variants.forEach(function(v) {
-if (v.badge &&!seenBadge[v.badge]) { seenBadge[v.badge] = true; badges += mkBadge(v.badge);}
-});
-if (c.limited) badges += limitedBadge();
-if (isSel) badges += '<span class="badge badge-selected">✔ 選択中</span>';
-
-let html = '<div class="course-name-row"><b>' + c.name + '</b>' + badges + '</div>';
-if (c.desc) html += '<div class="course-desc">' + c.desc + '</div>';
-if (c.point) html += '<div class="course-point">★ ' + c.point + '</div>';
-
-// 時間チップ
-html += '<div class="chip-row">';
-c.variants.forEach(function(v, vi) {
-const chipOn = isSel && selCourses[c.id] === vi;
-let pricePart;
-if (hasFirstPrice(v)) {
-pricePart = '<span class="chip-orig">' + yen(v.price) + '</span>'
-+ '<span class="chip-first">' + yen(v.firstPrice) + '</span>';
-} else {
-pricePart = '<span class="chip-price">' + yen(v.price) + '</span>';
-}
-html += '<button type="button" class="chip' + (chipOn? ' on': '') + '"'
-+ ' onclick="toggleVariant(\'' + c.id + '\',' + vi + ')"'
-+ (block.kind? ' disabled': '') + '>'
-+ fmt(v.time) + ' ' + pricePart + '</button>';
-});
-html += '</div>';
-
-// 選択中の時間の「ひとこと」
-if (isSel) {
-const v = getSelVariant(c);
-if (v && v.note) html += '<div class="variant-note">＊' + v.note + '</div>';
-// アップグレード提案（もっと長い時間があるとき）
-const up = nextVariant(c);
-if (up) {
-const cur = getSelVariant(c);
-const dTime = up.time - cur.time;
-const dPrice = effPrice(up) - effPrice(cur);
-html += '<div class="upgrade-box show"><span>+' + fmt(dTime) + '（+' + yen(dPrice).slice(0) + '）で '
-+ fmt(up.time) + 'コースにもできます</span>'
-+ '<button type="button" class="upgrade-btn" onclick="upgradeTo(\'' + c.id + '\')">'
-+ fmt(up.time) + 'に変更</button></div>';
-}
-}
-
-if (block.kind === 'age') html += '<div class="age-note">※' + block.msg + '</div>';
-if (block.kind === 'ng') html += '<div class="ng-note">※選択中のコースと' + block.msg + '</div>';
-
-card.innerHTML = html;
-clist.appendChild(card);
-});
-
-// ---- おすすめ＆オプション描画 ----
-if (Object.keys(selCourses).length === 0) {
-recArea.innerHTML = '';
-oWrap.style.display = 'none';
-oMsg.style.display = 'block';
-oMsg.innerHTML = '<div class="loading-msg">コースを選択するとオプションが表示されます</div>';
-updTotal();
-return;
-}
-
-const visibleOpts = masterData.options.filter(function(o) {
-const og = norm(o.gender);
-if (og!== '共通' && og!== '全員' && og!== norm(gender)) return false;
-return optionApplies(o);
-});
-const recOpts = visibleOpts.filter(optionRecommended);
-const recIds = new Set(recOpts.map(function(o) { return o.id;}));
-
-// おすすめ欄
-if (recOpts.length) {
-let rhtml = '<div class="rec-box"><div class="rec-title">💡 あなたへのおすすめ</div>';
-recOpts.forEach(function(o) {
-const on = selOptions.has(o.id);
-const reason = o.reason || o.desc || '';
-rhtml += '<div class="rec-item">'
-+ '<div class="card-name-row"><b>' + o.name + '</b>' + mkBadge(o.badge)
-+ (o.limited? limitedBadge(): '') + '</div>'
-+ (reason? '<div class="rec-reason">' + reason + '</div>': '')
-+ '<div class="rec-foot"><span class="rec-price">' + (o.time > 0? fmt(o.time) + ' / ': '') + priceHtml(o) + '</span>'
-+ '<button type="button" class="rec-add-btn' + (on? ' on': '') + '" onclick="toggleOption(\'' + o.id + '\')">'
-+ (on? '✔ 追加済み': '＋ 追加') + '</button></div>'
-+ '</div>';
-});
-rhtml += '</div>';
-recArea.innerHTML = rhtml;
-} else {
-recArea.innerHTML = '';
-}
-
-// 通常オプション一覧（おすすめと重複するものは除く）
-const normalOpts = visibleOpts.filter(function(o) { return!recIds.has(o.id);});
-olist.innerHTML = '';
-normalOpts.forEach(function(o) {
-const isSel = selOptions.has(o.id);
-const div = document.createElement('div');
-div.className = isSel? 'opt-card on': 'opt-card';
-div.innerHTML = '<div class="card-body">'
-+ '<div class="card-name-row"><b>' + o.name + '</b>' + mkBadge(o.badge)
-+ (o.limited? limitedBadge(): '')
-+ (isSel? '<span class="badge badge-selected">✔ 選択中</span>': '') + '</div>'
-+ '<div class="time-price-row">'
-+ '<span class="time-col">' + (o.time > 0? fmt(o.time): '') + '</span>'
-+ '<span class="price-col">' + priceHtml(o) + '</span>'
-+ '</div>'
-+ (o.desc? '<span class="desc-tag">＊' + o.desc + '</span>': '')
-+ '</div>';
-div.onclick = function() { toggleOption(o.id);};
-olist.appendChild(div);
-});
-
-oWrap.style.display = normalOpts.length? 'block': 'none';
-oMsg.style.display = (normalOpts.length || recOpts.length)? 'none': 'block';
-if (!normalOpts.length &&!recOpts.length) {
-oMsg.innerHTML = '<div class="loading-msg">このコースに追加できるオプションはありません</div>';
-}
-
-updTotal();
-}
-
-// 選択中より長い時間のバリアント（次の1つ）を返す
-function nextVariant(course) {
-const i = selCourses[course.id];
-if (i === undefined) return null;
-for (let j = i + 1; j < course.variants.length; j++) {
-if (course.variants[j].time > course.variants[i].time) return course.variants[j];
-}
-return null;
-}
-
-// =====================================================
-// 選択操作
-// =====================================================
-function toggleVariant(courseId, vi) {
-const c = courseById(courseId);
-if (!c) return;
-if (selCourses[courseId] === vi) {
-delete selCourses[courseId]; // 同じチップをもう一度押したら解除
-} else {
-if (selCourses[courseId] === undefined && courseBlock(c).kind) return; // 選べないコースは無視
-selCourses[courseId] = vi;
-}
-renderAll();
-}
-
-function upgradeTo(courseId) {
-const c = courseById(courseId);
-if (!c) return;
-const cur = selCourses[courseId];
-if (cur === undefined) return;
-for (let j = cur + 1; j < c.variants.length; j++) {
-if (c.variants[j].time > c.variants[cur].time) {
-selCourses[courseId] = j;
-break;
-}
-}
-renderAll();
-}
-
-function toggleOption(optionId) {
-if (selOptions.has(optionId)) selOptions.delete(optionId);
-else selOptions.add(optionId);
-renderAll();
-}
-
-// =====================================================
-// 合計＆進むボタン
-// =====================================================
-function calcTotal() {
-let t = 0, p = 0;
-getSelCourseList().forEach(function(c) {
-const v = getSelVariant(c);
-if (v) { t += v.time; p += effPrice(v);}
-});
-getSelOptionList().forEach(function(o) { t += o.time; p += effPrice(o);});
-return { t: t, p: p};
-}
-
-function updTotal() {
-const tp = calcTotal();
-document.getElementById('dispTime').innerText = fmt(tp.t);
-document.getElementById('dispPrice').innerText = tp.p.toLocaleString();
-
-// 進むボタンの有効・無効と理由
-const status = document.getElementById('userStatus').value;
-const age = document.getElementById('userAge').value;
-const gender = document.getElementById('gender').value;
-let reason = '';
-if (!gender) reason = '性別を選んでください';
-else if (Object.keys(selCourses).length === 0) reason = 'コースを選んでください';
-else if (!status) reason = 'ご利用回数（はじめて／2回目／3回目以上）を選んでください';
-else if (!age) reason = '年齢を入力してください';
-
-const btn = document.getElementById('goBtn');
-const barReason = document.getElementById('barReason');
-btn.disabled =!!reason;
-barReason.textContent = reason;
-barReason.style.display = reason? 'block': 'none';
-return tp;
-}
-
-// =====================================================
-// STEP2へ進む
-// =====================================================
-function goStep2() {
-const status = document.getElementById('userStatus').value;
-const age = document.getElementById('userAge').value;
-const gender = document.getElementById('gender').value;
-const isFirst = status === 'はじめて';
-const isRepeat = (status === '2回目' || status === '3回目以上');
-
-if (!status) { alert('ご利用回数をお選びください。'); return;}
-if (!age) { alert('年齢をご入力ください。'); return;}
-if (!gender) { alert('性別をお選びください。'); return;}
-if (Object.keys(selCourses).length === 0) { alert('コースをお選びください。'); return;}
-
-const tp = calcTotal();
-
-let sum = '\n'
-+ 'ご利用：' + status + '\n'
-+ '年齢：' + age + '歳\n'
-+ '性別：' + gender + '\n\n'
-+ '■コース\n';
-getSelCourseList().forEach(function(c) {
-const v = getSelVariant(c);
-if (v) sum += '・' + c.name + ' (' + fmt(v.time) + ') / ' + yen(effPrice(v)) + '\n';
-});
-const selOpts = getSelOptionList();
-if (selOpts.length > 0) {
-sum += '\n■オプション\n';
-selOpts.forEach(function(o) {
-sum += '・' + o.name;
-if (o.time > 0) sum += ' (' + fmt(o.time) + ')';
-sum += ' / ' + yen(effPrice(o)) + '\n';
-});
-}
-sum += '\n合計：' + fmt(tp.t) + ' / ' + yen(tp.p);
-sum += '\n';
-
-document.getElementById('summaryText').innerText = sum;
-
-initForm();
-document.getElementById('secRepeat').style.display = isRepeat? 'block': 'none';
-document.getElementById('chooserLineBtn').style.display = isRepeat? 'block': 'none';
-document.getElementById('chooserLineNote').style.display = isRepeat? 'block': 'none';
-document.getElementById('chooserFirstNote').style.display = isFirst? 'block': 'none';
-document.getElementById('secFirst').style.display = isFirst? 'block': 'none';
-
-// LINE共有はリピーター（2回目以上）のみ
-if (isRepeat) {
-const lt = encodeURIComponent(sum + '\n▼セルフィール新宿 公式LINE\n' + LINE_URL);
-document.getElementById('lineBtn').href = 'https://line.me/R/share?text=' + lt;
-}
-
-document.getElementById('step1').style.display = 'none';
-document.getElementById('step2').style.display = 'block';
-document.getElementById('totalBar').style.display = 'none';
-document.getElementById('stp1').classList.remove('on');
-document.getElementById('stp2').classList.add('on');
-window.scrollTo(0, 0);
-}
-
-// =====================================================
-// STEP1へ戻る
-// =====================================================
-function backStep1() {
-document.getElementById('step2').style.display = 'none';
-document.getElementById('step1').style.display = 'block';
-document.getElementById('totalBar').style.display = 'block';
-document.getElementById('stp1').classList.add('on');
-document.getElementById('stp2').classList.remove('on');
-window.scrollTo(0, 0);
-}
-
-// =====================================================
-// コピー
-// =====================================================
-function doCopy() {
-const text = document.getElementById('summaryText').innerText;
-const isFirst = document.getElementById('userStatus').value === 'はじめて';
-const msg = 'コピーしました！\nLINEに貼り付け、予約希望日時・お名前などを入力して送信してください。';
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(text).then(function() { alert(msg);}).catch(function() { fbCopy(text, msg);});
-} else {
-fbCopy(text, msg);
-}
-}
-function fbCopy(text, msg) {
-const ta = document.createElement('textarea');
-ta.value = text;
-ta.style.cssText = 'position:fixed;opacity:0;';
-document.body.appendChild(ta);
-ta.focus(); ta.select();
-try { document.execCommand('copy'); alert(msg);}
-catch (e) { alert('コピーに失敗しました。手動でコピーしてください。');}
-document.body.removeChild(ta);
-}
-
-// =====================================================
-// 申込フォーム
-// =====================================================
-function jumpTo(id) {
-const el = document.getElementById(id);
-if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-let lastSubmitText = '';
-function timeOptions(sel, withBlank) {
-let h = '';
-if (withBlank) h += '<option value="">時間を選択</option>';
-for (let hh = 11; hh <= 20; hh++) {
-['00', '30'].forEach(function(mm) {
-if (hh === 20 && mm === '30') return;
-const t = hh + ':' + mm;
-h += '<option value="' + t + '">' + t + '</option>';
-});
-}
-sel.innerHTML = h;
-}
-function todayStr() {
-const d = new Date();
-const m = ('0' + (d.getMonth() + 1)).slice(-2);
-const dd = ('0' + d.getDate()).slice(-2);
-return d.getFullYear() + '-' + m + '-' + dd;
-}
-function initForm() {
-['w1Time', 'w2Time', 'w3Time'].forEach(function(id, idx) {
-timeOptions(document.getElementById(id), idx > 0);
-});
-const t = todayStr();
-['w1Date', 'w2Date', 'w3Date'].forEach(function(id) {
-const el = document.getElementById(id);
-el.min = t;
-});
-updEnds();
-}
-function fmtDate(ds) {
-if (!ds) return '';
-const p = ds.split('-');
-const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-const w = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
-return Number(p[1]) + '月' + Number(p[2]) + '日（' + w + '）';
-}
-function wishText(n) {
-const dv = document.getElementById('w' + n + 'Date').value;
-const tv = document.getElementById('w' + n + 'Time').value;
-if (!dv ||!tv) return '';
-return fmtDate(dv) + ' ' + tv + ' 施術開始';
-}
-function updEnds() {
-[1, 2, 3].forEach(function(n) {
-const endEl = document.getElementById('w' + n + 'End');
-const warnEl = document.getElementById('w' + n + 'Warn');
-const tv = document.getElementById('w' + n + 'Time').value;
-if (!tv) { endEl.innerText = ''; warnEl.innerText = ''; return;}
-const tp = calcTotal();
-const p = tv.split(':');
-let mins = Number(p[0]) * 60 + Number(p[1]) + tp.t;
-const eh = Math.floor(mins / 60), em = ('0' + (mins % 60)).slice(-2);
-endEl.innerText = '施術終了予定 ' + eh + ':' + em + '（合計 ' + fmt(tp.t) + '）';
-warnEl.innerText = mins > 22 * 60 ? '※22:00を過ぎるため、開始時間またはコースをご調整ください' : '';
-});
-}
-function fmtPhone(el) {
-let v = el.value.replace(/[^0-9]/g, '').slice(0, 11);
-if (v.length > 7) v = v.slice(0, 3) + '-' + v.slice(3, 7) + '-' + v.slice(7);
-else if (v.length > 3) v = v.slice(0, 3) + '-' + v.slice(3);
-el.value = v;
-}
-function formErr(msg) {
-const e = document.getElementById('formErr');
-if (!msg) { e.style.display = 'none'; e.innerText = ''; return;}
-e.innerText = msg;
-e.style.display = 'block';
-e.scrollIntoView({ behavior: 'smooth', block: 'center'});
-}
-function collectForm() {
-const contactEl = document.querySelector('input[name="fContact"]:checked');
-return {
-lastName: document.getElementById('fLastName').value.trim(),
-firstName: document.getElementById('fFirstName').value.trim(),
-lastKana: document.getElementById('fLastKana').value.trim(),
-firstKana: document.getElementById('fFirstKana').value.trim(),
-email: document.getElementById('fEmail').value.trim(),
-phone: document.getElementById('fPhone').value.trim(),
-contact: contactEl? contactEl.value: '',
-wish1: wishText(1), wish2: wishText(2), wish3: wishText(3),
-note1: document.getElementById('fNote1').value.trim(),
-note2: document.getElementById('fNote2').value.trim(),
-website: document.getElementById('fWebsite').value,
-summary: document.getElementById('summaryText').innerText,
-status: document.getElementById('userStatus').value,
-age: document.getElementById('userAge').value,
-gender: document.getElementById('gender').value
+/* ================= 数秘術 ================= */
+var NUMBERS = {
+  1:{theme:"はじまり", title:"切り開く人",
+     text:"ライフパスナンバー1は、「自分の足で道を作る」エネルギーを持つ数字と言われます。誰かの後ろをついていくより、自分で決めて動いたときに、流れが開きやすくなるかもしれません。人に頼るのが少し苦手でも、その自立心こそが周りからの信頼の源になりそうです。迷ったときは、頭で考える前に小さく一歩動いてみると、気持ちが味方してくれるかもしれません。",
+     talent:"決断力と開拓力。新しいことを始める場面、ゼロから形にする場面で力を発揮しやすい傾向がありそうです。"},
+  2:{theme:"調和", title:"つなぐ人",
+     text:"ライフパスナンバー2は、「人と人の間にある空気を整える」エネルギーを持つ数字と言われます。豊かな感受性で相手の気持ちを察し、場をやわらかくほぐす才能に恵まれているようです。自分の気持ちを後回しにしがちな一面もあるかもしれませんが、「優しくお願いすること」「そっと頼ること」も含めて、あなたの穏やかさは周りにとっての安心そのものになりそうです。",
+     talent:"共感力と調整力。サポート役として輝く場面が多く、チームの潤滑油のような存在になりやすいようです。"},
+  3:{theme:"表現", title:"楽しませる人",
+     text:"ライフパスナンバー3は、「表現すること、楽しむこと」が元気の源になりやすい数字と言われます。言葉・音楽・見た目など、自分の内側にあるものを外に出したときに、人との縁や日々の流れが動き出しやすいようです。気持ちが沈みがちなときほど、好きなものを楽しむ時間を削らないことが大切かもしれません。あなたの明るさは、周りの人の元気の源にもなりそうです。",
+     talent:"表現力と発想力。アイデアを形にしたり、場を明るくしたりすることが得意な傾向がありそうです。"},
+  4:{theme:"基盤", title:"築く人",
+     text:"ライフパスナンバー4は、「暮らしと信頼の土台を築く」エネルギーを持つ数字と言われます。計画を立て、順序を守り、確実に積み上げていく力は、派手ではないけれど誰にも真似できない強さになりそうです。変化に慎重なのは、大切なものを守りたい気持ちの表れかもしれません。土台が整ってきたとき、あなたは驚くほど大きく羽ばたけるはずです。",
+     talent:"継続力と実務力。整理整頓、仕組み作り、コツコツ続ける物事で真価を発揮しやすいようです。"},
+  5:{theme:"変化", title:"風を起こす人",
+     text:"ライフパスナンバー5は、「変化と自由」がキーワードの数字と言われます。同じ景色が続くと少し息苦しく感じ、新しい場所・新しい人・新しい体験に触れるとエネルギーが戻りやすいようです。それは飽きっぽさではなく、成長のために環境を更新していく力かもしれません。体を動かすこと、旅をすること。その循環が、あなたの心地よいリズムを作ってくれそうです。",
+     talent:"適応力と行動力。変化の多い場面や、いろいろな人と関わる立ち位置で輝きやすいようです。"},
+  6:{theme:"愛情", title:"育てる人",
+     text:"ライフパスナンバー6は、「愛情と美意識」で人と関わる数字と言われます。大切な人のために動くことに喜びを感じ、空間や関係を心地よく整えるセンスに恵まれているようです。その分、自分のことは後回しになりがちな一面もあるかもしれません。自分を労わることは、周りを大切にすることと同じくらい大事な「6のテーマ」になりそうです。",
+     talent:"面倒見の良さと美的センス。美容・食・住まいなど、暮らしを豊かにする分野と相性が良いと言われます。"},
+  7:{theme:"探求", title:"深める人",
+     text:"ライフパスナンバー7は、「一つのことを深く探求する」エネルギーを持つ数字と言われます。にぎやかな場所より静かな場所で考えがまとまり、専門性や知識を磨くことに喜びを感じやすいようです。独自の視点こそがあなたの価値になりそうです。直感が冴えやすいタイプかもしれませんので、ふとしたひらめきをメモする習慣が、日々の助けになってくれそうです。",
+     talent:"分析力と直感力。研究、専門的な分野、一人で集中する作業で力を発揮しやすいようです。"},
+  8:{theme:"実現", title:"形にする人",
+     text:"ライフパスナンバー8は、「思いを現実の形に変える」エネルギーを持つ数字と言われます。目標を定めたときの集中力は人一倍で、目に見える豊かさとも縁が深い数字のようです。その分、つい頑張りすぎてしまうこともあるかもしれません。休むことも「実現」のうちと考えてみると、巡りがさらに良くなっていきそうです。",
+     talent:"実行力と統率力。目標に向けて物事を動かしていく力に恵まれているようです。"},
+  9:{theme:"包容", title:"受けとめる人",
+     text:"ライフパスナンバー9は、「広い心で人を受けとめる」エネルギーを持つ数字と言われます。経験の幅が広く、どこか落ち着いた雰囲気を持っていることが多いタイプかもしれません。人の相談に乗ることが多い分、自分の気持ちも大切にしてあげてくださいね。手放すこと・一区切りつけることも大切なテーマで、その先に新しい巡りが入ってきそうです。",
+     talent:"包容力と洞察力。教育や人の話を聞く場面、表現活動など、人と深く関わる分野と相性が良いと言われます。"},
+  11:{theme:"直感", title:"感じ取る人（マスターナンバー）",
+     text:"ライフパスナンバー11は、マスターナンバーと呼ばれる特別な数字と言われます。「直感のアンテナ」が鋭く、ふとしたタイミングで物事を感じ取る力に恵まれているようです。感受性が豊かな分、静かな環境で自分を整える習慣が、この数字の才能を育てる鍵になりそうです。インスピレーションを言葉や形にできると、人の心にそっと届く存在になれるかもしれません。",
+     talent:"直感力とインスピレーション。ひらめきを活かす仕事や、人の心に触れる活動と相性が良いと言われます。"},
+  22:{theme:"構築", title:"大きく築く人（マスターナンバー）",
+     text:"ライフパスナンバー22は、マスターナンバーの中でも「大きな夢を現実の形にする」構築の数字と言われます。理想を語るだけでなく、手順を組み立て、周りと一緒に実現していくスケールの大きさが持ち味のようです。背負うものも大きくなりがちかもしれませんので、完璧を求めすぎず「七割で進める」柔らかさを持つと、巡りがぐっと軽やかになりそうです。あなたの手がけたものは、長く人の役に立っていくかもしれません。",
+     talent:"構想力と実現力。長期的なプロジェクトや、仕組みそのものを作る仕事で真価を発揮しやすいようです。"}
 };
+
+/* ================= 五行 ================= */
+var GOGYO = {
+  "木":{color:"グリーン系", care:"目元や肩まわりは、力が入りやすいところ。温めたり、やさしくほぐしたりしてあげると、からだ全体の巡りまで楽になりやすいと言われます。",
+    body:"木の気は「伸びる・巡る」エネルギーと言われています。朝の光を浴びたり、体を気持ちよく伸ばしたりすると、一日の巡りが整いやすくなるかもしれません。目元や肩まわりに力が入りやすいと感じたら、深呼吸と軽いストレッチで「伸びる」感覚を取り戻してあげると、すっと楽になりそうです。",
+    food:"青菜、ハーブ、柑橘など、緑と酸味のあるものが木の気を助けてくれると言われます。香りの良い葉物や、レモン・お酢のきいた一品を食卓に添えると、気分まで爽やかになるかもしれません。",
+    beauty:"巡りを意識したケアが好相性と言われます。お風呂上がりに脚や腕を流すようにマッサージしたり、頭皮をブラッシングしたりする「流す・伸ばす」動きが、肌の明るさにもつながりそうです。",
+    aroma:"ヒノキやユーカリなど、森を思わせる爽やかな香り。深呼吸したくなる香りが、木の気の巡りを後押ししてくれるかもしれません。"},
+  "火":{color:"レッド・コーラル系", care:"胸まわりを温めて、ゆっくり深く呼吸してあげると、気持ちまでほっとゆるみやすいと言われます。眠りのリズムは、夜の灯りを少し落として過ごすことで、整いやすくなります。",
+    body:"火の気は「温める・灯す」エネルギーと言われています。心が躍る時間や、大切な人との笑い声で充電されるタイプかもしれません。夜は灯りを少し落として、気持ちを静かに切り替える時間を作ると、眠りのリズムも整いやすくなりそうです。",
+    food:"トマトや赤パプリカなど赤い食材や、スパイスの香りが火の気を助けてくれると言われます。温かいスープでやさしく温めるのもおすすめです。美味しく食べる時間そのものが、元気の源になりそうです。",
+    beauty:"血色感を生かすケアが好相性と言われます。温めたタオルで顔を包んだり、耳や首元を温めたりすると、顔全体の巡りが助けられて、表情まで明るく見えるかもしれません。",
+    aroma:"ローズやイランイランなど、華やかで心がほどける花の香り。気持ちをふっと緩める、ご褒美のような時間をくれそうです。"},
+  "土":{color:"ベージュ・ゴールド系", care:"おなかを温めてあげると、からだ全体がほっとゆるみやすいと言われます。食事のリズムを整えることと、よく眠ることが、肌の土台もそっと支えてくれます。",
+    body:"土の気は「受けとめる・蓄える」エネルギーと言われています。暮らしのリズムが整っているときに、いちばん力を発揮できるタイプかもしれません。温かくてほっとする食事と、決まった時間の休息を大切にすると、土の気がすくすくと育っていきそうです。",
+    food:"かぼちゃ、さつまいも、根菜、穀物など、黄色・茶色のほっくりした食材が土の気を助けてくれると言われます。よく噛んで、味わって食べることも、立派な自分へのケアになりそうです。",
+    beauty:"肌の土台作りが好相性と言われます。保湿を丁寧に重ねる、眠る時間を大切にするなど、小さな積み重ねが巡り巡って、肌の調子の良さにつながっていくかもしれません。",
+    aroma:"サンダルウッドやベンゾインなど、甘く落ち着く大地系の香り。安心感に包まれたい夜にぴったりかもしれません。"},
+  "金":{color:"ホワイト・シルバー系", care:"胸まわりを温めて呼吸を深くしてあげると、全体が整いやすいと言われます。肌には、うるおいを補うケアを丁寧に重ねてあげてください。",
+    body:"金の気は「整える・磨く」エネルギーと言われています。凛とした空気や、整えられた空間で力を取り戻せるタイプかもしれません。窓を開けて空気を入れ替えたり、ゆっくり吐く呼吸を意識したりすると、胸まわりがふっと軽くなって、全体が整いやすくなりそうです。",
+    food:"大根、白身魚、梨、れんこんなど、白い食材が金の気を助けてくれると言われます。温かい汁物と一緒にいただくと、からだが内側から温まって、乾きがちな肌や喉にもうるおいが届きやすくなるかもしれません。",
+    beauty:"肌をやさしく守るケアが好相性と言われます。こすらず丁寧に扱い、保湿を重ねてあげると、肌も気持ちも落ち着きやすくなりそうです。呼吸が深まることも、肌の調子の後押しになるかもしれません。",
+    aroma:"ユーカリやティーツリーなど、澄んだ空気を思わせる香り。部屋の空気ごとリセットして、気持ちの切り替えを助けてくれそうです。"},
+  "水":{color:"ネイビー・ブルー系", care:"足元や腰まわりを温めたり、やさしくほぐしたりしてあげると、全体が楽になりやすいと言われます。うるおいは、温かい飲み物やお風呂で、からだの内側からも補ってあげてください。",
+    body:"水の気は「蓄える・潤す」エネルギーと言われています。静かな場所でゆっくり過ごすことで充電されるタイプかもしれません。足元を温かくしたり、温かい飲み物を選んだりする「潤いと温かさを蓄える」習慣が、水の気をやさしく守ってくれそうです。",
+    food:"海藻、黒ごま、豆類、海の幸など、黒い食材と海の恵みが水の気を助けてくれると言われます。素材の味を楽しみながら、ゆっくりいただく時間がおすすめです。",
+    beauty:"潤いを守るケアが好相性と言われます。お風呂でしっかり温まってからの保湿や、足湯・フットケアなど、下半身から温めるケアが巡りを助けてくれるかもしれません。",
+    aroma:"ラベンダーやカモミールなど、水辺の静けさを思わせる穏やかな香り。眠る前のひとときに、そっと寄り添ってくれそうです。"}
+};
+
+/* ================= 血液型 ================= */
+var BLOOD_INFO = {
+  "A型":{charm:"丁寧さと気配り", text:"A型の魅力は、細やかな気配りと丁寧な仕事ぶりと言われます。人への配慮が自然にできる分、知らず知らずのうちに気を張っていることも多いかもしれません。「ちゃんとしなきゃ」をそっと手放す時間が、A型のあなたには大切な回復のひとときになりそうです。",
+    reset:"予定を詰めない「何もしない時間」を先に確保してみること。温かいお風呂と、明日のことを考えない夜が、やさしく効いてくれるかもしれません。"},
+  "B型":{charm:"マイペースな自由さ", text:"B型の魅力は、自分の「好き」に正直なところと言われます。興味を持ったことへの集中力は抜群で、その自由な空気が周りの人の肩の力まで抜いてくれることも。気分に波があるのは、感受性が豊かな証拠かもしれません。",
+    reset:"好きなことに没頭する時間が一番の味方になりそうです。効率より「楽しいかどうか」で選ぶ休日が、B型のエネルギーを戻してくれるかもしれません。"},
+  "O型":{charm:"おおらかさと面倒見の良さ", text:"O型の魅力は、おおらかな包容力と、困っている人を放っておけない面倒見の良さと言われます。場を明るくする力がありますが、頼られる側に回ることが多く、自分のことは後回しになりやすいかもしれません。",
+    reset:"よく眠ることと、信頼できる人に少し甘えてみること。頑張り屋のO型こそ、「頼る」ことも大切な整え方になりそうです。"},
+  "AB型":{charm:"ミステリアスな二面性", text:"AB型の魅力は、クールな観察眼と、ふとした瞬間に見せる情の深さのギャップと言われます。独自の世界観を持ち、センスの良さで周りを驚かせることが多いタイプかもしれません。一人で考える静かな時間が、心の充電になるようです。",
+    reset:"一人の世界に没頭できる環境づくりがおすすめです。静かな場所、好きな香り、心地よい音楽——自分の感性が喜ぶ空間が、回復の鍵になりそうです。"},
+  "わからない":{charm:"型にはまらない柔軟さ", text:"血液型がわからないあなたは、ある意味いちばん「型」に縛られていない人かもしれません。場面ごとに違う表情を見せられる柔軟さが、実は大きな魅力です。今日の結果は、星座と数字の読みを中心に受け取ってみてくださいね。",
+    reset:"その日の気分で休み方を選ぶ自由さが合っているようです。決めつけず、からだに聞いて選ぶのが、一番の整え方かもしれません。"}
+};
+
+/* ================= 整えたいこと別ケア ================= */
+var FOCUS_CARE = {
+  "首・肩のこわばり":"首と肩は、頑張りの記憶が溜まりやすい場所。まずは温めること——蒸しタオルや湯船で首元まで温めるだけでも、巡りが変わります。スマホを見る角度を少し上げる、寝る前に肩を大きく回す、といった小さな習慣も積み重なると効いてきます。ときには人の手でほぐしてもらう時間も、自分へのご褒美としておすすめです。",
+  "目の疲れ・頭の重さ":"目の疲れは、頭の使いすぎのサインでもあります。20分に一度は遠くを見る、こめかみをやさしく押す、ホットアイマスクで目元を温める——この3つが基本の整え方。考えごとで頭がいっぱいの夜は、紙に書き出してから眠ると、頭の中の荷物が少し軽くなります。",
+  "腰・背中の張り":"背中は自分では見えない分、疲れに気づきにくい場所です。座りっぱなしの合間に立ち上がって伸びをする、お風呂で背中までしっかり温めることが基本。張りが強いときほど、無理なストレッチより「温めて、ゆるめる」が先。人の手で背中全体をほぐしてもらうと、呼吸まで深くなる感覚があります。",
+  "脚のむくみ・だるさ":"脚は一日の巡りの結果が出る場所。夕方に脚を少し高くして休む、足首を回す、お風呂でふくらはぎを下から上へ流すようにマッサージする——どれも巡りを助ける小さな習慣です。冷えやすい人は、足元を冷やさない工夫も一緒にどうぞ。",
+  "肌のゆらぎ・くすみ":"肌のゆらぎは、睡眠・食事・気持ちの状態が映る鏡のようなもの。新しい化粧品を増やす前に、まずは「よく眠る」「温かいものを食べる」「洗いすぎない」の基本を整えるのが先決です。血色のくすみが気になる日は、首元や耳を温めると顔全体の巡りが助けられます。",
+  "眠りの浅さ":"眠りの浅さには、体が「休むモード」に入り切れていないことが多いもの。寝る1時間前から灯りを少し落とす、スマホを手の届かない場所に置く、温かい飲み物で体を内側から温める——入眠の儀式を作ると、体が覚えてくれます。日中に軽く体を動かしておくことも、夜の深さにつながります。",
+  "呼吸の浅さ・胸のつかえ":"胸のつかえや呼吸の浅さは、気持ちが張りつめているサインのことが多いもの。鼻から吸って、口からゆっくり長く吐く呼吸を数回繰り返すだけでも、胸のあたりがふっとゆるみます。姿勢を正して胸を開く、香りを深く吸い込む時間を作ることも助けになります。",
+  "全身の疲労感":"全身の疲労感は、「少しずつ」の無理が積み重なった結果かもしれません。回復の基本は、睡眠・温かい食事・温まることの3つ。頑張って運動するより、まず体を休ませることが先です。疲れが抜けにくいと感じたら、一人で抱えず、人の手に委ねるケアを取り入れるのも賢い選択です。"
+};
+var MOOD_READING = {
+  "がんばりすぎかも":"「がんばりすぎかも」と感じられているのですね。その気づき自体が、とても大切な一歩かもしれません。ここまで走ってこられたのは、周りのことを大切にしてきた証拠でもあります。今日は少しだけ、自分のためのペースに戻してみてもいい時期のようですよ。",
+  "なんとなく疲れている":"最近のあなたは、大きな出来事があったわけでもないのに、なんとなく疲れが抜けにくい感覚の中にいるようです。それは、からだからの「そろそろ整えどきだよ」という、やさしい合図かもしれません。無理に元気を出そうとしなくて大丈夫です。",
+  "誰にも言えず抱え込み気味":"誰にも言えずに抱え込んでいると感じられているのですね。職場や家族には話しにくいことって、ありますよね。言葉にできなくても、その気持ちはちゃんとここに置いていって大丈夫。抱えてきた分だけ、あなたは周りに気を配ってこられたのだと思います。",
+  "気持ちがざわついている":"最近のあなたは、心がざわついて落ち着かない時間を過ごしているようです。情報や人の言葉に揺れやすい時期は、それだけ感性が豊かに働いている証拠でもあります。深呼吸ひとつで、気持ちの波は少しずつ穏やかになっていくかもしれません。",
+  "前向きで元気":"最近のあなたは、気持ちが前を向いていて、エネルギーの巡りが良い時期にいるようです。この流れは大切な追い風。広げすぎず、今の心地よさを育てていくことが、次の一歩につながりそうです。",
+  "少し寂しい・人恋しい":"最近のあなたは、少し人恋しさを感じているようです。それは、人とのつながりを大切にできる心が、ちゃんと働いている証拠かもしれません。寂しさは、愛情の深さの裏返しでもあります。",
+  "頭の中がいっぱい":"最近のあなたは、考えごとが頭の中で渋滞しているようです。抱えているものが多いのは、それだけ真剣に向き合ってきたからこそ。書き出す・話す・体を動かすなど、外に出す小さな出口を作ってあげると、少し軽くなるかもしれません。",
+  "ゆるやかで穏やか":"最近のあなたは、ゆるやかで穏やかな流れの中にいるようです。この安定感は、運を育てる土壌そのもの。今のうちに暮らしのリズムや体の調子をやさしく整えておくと、次の波にも乗りやすくなりそうです。",
+  "なんとなくモヤモヤ":"最近のあなたは、言葉にしにくいモヤモヤを感じているようです。はっきりしない気持ちは、決して悪いものではなく、心が何かを伝えようとしているサインかもしれません。答えを急がず、まずは体を温めて休ませてあげることから始めてみるのもいいですね。",
+  "モヤモヤが晴れない":"最近のあなたは、答えの出ないモヤモヤを抱えているようです。無理に答えを出そうとすると、かえって絡まってしまう時期かもしれません。モヤモヤは、価値観が新しく更新される前の、大切なプロセスでもあります。焦らなくて大丈夫ですよ。"
+};
+var WANT_READING = {
+  "すっきり軽くなりたい":"「すっきり軽くなりたい」という願いは、溜まったものを手放す準備ができているサイン。体も心も、まずは「出す」ことが先で、足して整えるのはそのあとです。",
+  "深くぐっすり眠りたい":"「深く眠りたい」という願いは、回復力を取り戻したいという体の声。そのためには、眠る前の過ごし方と、日中の体の疲れ方のバランスが鍵になります。",
+  "自分を好きになりたい":"「自分を好きになりたい」という願いは、運の入り口です。自分への言葉がけがやさしくなると、選ぶもの・出会う人が少しずつ変わっていきます。",
+  "気持ちを切り替えたい":"「気持ちを切り替えたい」という願いは、次のステージへの準備が整ってきたサイン。切り替えは気合いではなく、環境と体の状態を変えることで自然に起こります。",
+  "人とのつながりを感じたい":"「つながりを感じたい」という願いは、愛情の巡りを求める心の声。一人に注ぐ深い時間も、大勢の笑い声も、どちらもつながりの形です。",
+  "自信を取り戻したい":"「自信を取り戻したい」という願いは、本来の力が戻りたがっているサイン。自信は大きな成功からではなく、小さな「できた」の積み重ねから戻ってきます。",
+  "静けさに包まれたい":"「静けさに包まれたい」という願いは、感性が豊かな人ほど強くなるもの。静けさは逃避ではなく、次に進むための充電です。"
+};
+var DISTANCE_READING = {
+  "一人の時間が多めが心地いい":"人との距離感は「一人の時間が多めが心地いい」タイプ。無理に社交的にならなくて大丈夫です。一人の時間で整えたエネルギーが、誰かと会う時間の質を上げてくれます。",
+  "少人数と深く付き合いたい":"人との距離感は「少人数と深く」タイプ。広く浅くより、信頼できる人との濃い時間があなたの幸運の源です。大切な人との約束は、運を育てる予定だと思ってみてください。",
+  "みんなでワイワイが好き":"人との距離感は「みんなでワイワイ」タイプ。人の輪の中でエネルギーが充電されるので、誘いには軽く乗ってみるのが追い風に乗るコツです。",
+  "相手や場面で切り替えたい":"人との距離感は「場面で切り替える」タイプ。その柔軟さは大きな長所です。ただし切り替え疲れも溜まりやすいので、完全にオフになれる場所を一つ持っておくと安心です。"
+};
+var AROMA_READING = {
+  "ラベンダー":"惹かれる香りにラベンダーを選んだあなたは、心を静かに鎮める力を必要としている時期かもしれません。眠る前の枕元や、お風呂に数滴——静けさを作る香りとして、日常に取り入れてみてください。",
+  "ゆず・柑橘系":"惹かれる香りに柑橘を選んだあなたは、気持ちの切り替えと明るさを求めている時期かもしれません。朝の支度のときに香りを添えると、一日の始まりのスイッチになります。",
+  "ヒノキ・森の香り":"惹かれる香りにヒノキを選んだあなたは、深い呼吸と落ち着きを求めている時期かもしれません。森の香りは、ざわついた気持ちを地面に戻してくれるような力があります。",
+  "ローズ・花の香り":"惹かれる香りにローズを選んだあなたは、自分を丁寧に扱いたい気持ちが高まっている時期かもしれません。花の香りは、自分のための時間を格上げしてくれます。",
+  "ユーカリ・ハーブ系":"惹かれる香りにハーブ系を選んだあなたは、頭をすっきりさせたい時期かもしれません。仕事や勉強の合間に香りで空気を入れ替える習慣が、集中力の助けになります。",
+  "サンダルウッド・お香系":"惹かれる香りにお香系を選んだあなたは、内側と静かに向き合いたい時期かもしれません。瞑想や読書の時間に、深く落ち着く香りをそっと添えてみてください。"
+};
+/* ================= 今日のちいさな労りアクション（整えたいこと別） ================= */
+var SMALL_CARE = {
+  "首・肩のこわばり":{title:"蒸しタオルで首元を温めて、肩をゆっくり3回まわす", text:"濡らして絞ったタオルを電子レンジで温めて首元に当てるだけでも、巡りが変わってくるかもしれません。そのあと肩を大きく3回まわして、深呼吸をひとつ。5分でできる、小さなリセットです。"},
+  "目の疲れ・頭の重さ":{title:"温かい手のひらで目元を包んで、遠くをぼんやり眺める", text:"両手をこすり合わせて温め、閉じた目元にそっと当ててみてください。そのあと窓の外の遠くをぼんやり眺めると、頭の中まで少し静かになるかもしれません。"},
+  "腰・背中の張り":{title:"湯船や温かいシャワーで背中までしっかり温める", text:"今日は「ほぐす」より「温める」を優先してみてください。背中まで温まると呼吸も深くなりやすいと言われます。お風呂上がりに軽く背伸びをひとつ、それで十分です。"},
+  "脚のむくみ・だるさ":{title:"脚を少し高いところに乗せて、足首をゆっくり回す", text:"クッションの上に脚を乗せて5分ほど休ませながら、足首をゆっくり回してみてください。一日の頑張りを脚からそっと下ろしてあげる時間です。"},
+  "肌のゆらぎ・くすみ":{title:"耳と首元を温めて、保湿をいつもより丁寧に重ねる", text:"新しいものを増やす前に、今日は「温める」と「丁寧に保湿する」の2つだけを。耳をやさしく温めると、顔全体の巡りも助けられると言われます。"},
+  "眠りの浅さ":{title:"寝る1時間前に灯りを少し落として、温かい飲み物を一杯", text:"眠る前の過ごし方を少しだけ変える「入眠の儀式」です。スマホは手の届かない場所に置いて、温かい飲み物で内側から温まると、からだが休むモードに入りやすくなるかもしれません。"},
+  "呼吸の浅さ・胸のつかえ":{title:"好きな香りを深く吸い込んで、ゆっくり長く吐く呼吸を3回", text:"鼻から吸って、口から細く長く吐く呼吸を3回だけ繰り返してみてください。胸のあたりがふっとゆるむ感覚があれば、それがあなたのからだからの「ありがとう」の合図かもしれません。"},
+  "全身の疲労感":{title:"何もしない5分を、先にカレンダーに入れて横になる", text:"今日は頑張って回復しようとしなくて大丈夫。温かい飲み物を用意して、5分だけ横になって目を閉じる。それだけで、からだは回復のスイッチを入れやすくなると言われます。"}
+};
+/* ================= アファメーション（気分・ほしい状態に連動／宣言形の一文だけ） ================= */
+/* アファメーションだけは例外として「断定しない」ルールを外し、望む状態をすでに実現した形で言い切る。
+   どのパターンも「わたしは、〜ました／〜になりました」の一文に収める。 */
+/* 抱え込みの重い気分では、気分に寄せた文を優先する */
+var AFFIRM_BY_MOOD = {
+  "がんばりすぎかも":"わたしは、がんばる手を少しゆるめて、ほっと一息つくことができました。",
+  "誰にも言えず抱え込み気味":"わたしは、抱え込んできた気持ちを少しずつ降ろして、心が軽くなりました。",
+  "頭の中がいっぱい":"わたしは、頭の中の荷物を少しずつ降ろして、すっきりと軽くなりました。"
+};
+/* それ以外は「いちばんほしい状態」が実現した形で宣言する */
+var AFFIRM_BY_WANT = {
+  "すっきり軽くなりたい":"わたしは、抱えているものを少しずつ降ろして、軽い気持ちになりました。",
+  "深くぐっすり眠りたい":"わたしは、今夜ぐっすりと深く眠って、心もからだもすっかり回復しました。",
+  "自分を好きになりたい":"わたしは、今の自分をまるごと認めて、自分をもっと好きになりました。",
+  "気持ちを切り替えたい":"わたしは、気持ちをすっと切り替えて、軽やかな一歩を踏み出しました。",
+  "人とのつながりを感じたい":"わたしは、あたたかなつながりに包まれて、心が満たされました。",
+  "自信を取り戻したい":"わたしは、小さな一歩を積み重ねて、自信を取り戻しました。",
+  "静けさに包まれたい":"わたしは、静かな時間に包まれて、心がすっかり落ち着きました。"
+};
+var AFFIRM_DEFAULT="わたしは、抱えているものを少しずつ降ろして、軽い気持ちになりました。";
+function pickAffirmation(){
+  if(AFFIRM_BY_MOOD[state.mood]) return AFFIRM_BY_MOOD[state.mood];
+  return AFFIRM_BY_WANT[state.want] || AFFIRM_DEFAULT;
 }
-function showConfirmForm() {
-const d = collectForm();
-if (!d.wish1) { formErr('ご予約日と第1希望の時間をお選びください。'); return;}
-if (!d.lastName ||!d.firstName) { formErr('お名前をご入力ください。'); return;}
-if (!d.lastKana ||!d.firstKana) { formErr('ふりがなをご入力ください。'); return;}
-if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { formErr('メールアドレスをご確認ください。'); return;}
-if (d.phone.replace(/[^0-9]/g, '').length < 10) { formErr('電話番号をご確認ください。'); return;}
-if (!d.contact) { formErr('サロンからの連絡方法をお選びください。'); return;}
-formErr('');
-let t = '\n' + d.summary + '\n';
-t += '\n\n第1希望：' + d.wish1 + '\n';
-if (d.wish2) t += '第2希望：' + d.wish2 + '\n';
-if (d.wish3) t += '第3希望：' + d.wish3 + '\n';
-t += '\n\n';
-t += 'お名前：' + d.lastName + ' ' + d.firstName + '（' + d.lastKana + ' ' + d.firstKana + '）\n';
-t += 'メールアドレス：' + d.email + '\n';
-t += '電話番号：' + d.phone + '\n';
-t += '連絡方法：' + d.contact + '\n';
-if (d.note1) t += '備考欄1：' + d.note1 + '\n';
-if (d.note2) t += '備考欄2：' + d.note2 + '\n';
-document.getElementById('confirmText').innerText = t;
-lastSubmitText = t;
-document.getElementById('formMain').style.display = 'none';
-document.getElementById('formConfirm').style.display = 'block';
-window.scrollTo(0, document.getElementById('secForm').offsetTop - 10);
+var MOOD_CARE_NOTE = {
+  "がんばりすぎかも":"「がんばりすぎかも」と気づけた今日だからこそ、この小さな労りは特に大切です。完璧にやらなくて大丈夫、やってみようと思えたこと自体が一歩ですよ。",
+  "誰にも言えず抱え込み気味":"抱え込んできた気持ちを、今日はからだの方からそっとほぐしてみませんか。言葉にしなくても、からだを労わることは、自分を大切にする立派なメッセージになります。",
+  "なんとなくモヤモヤ":"モヤモヤしている日は、頭で考えるより先に体を温めてあげると、気持ちまで少しずつほぐれてくることがあります。",
+  "頭の中がいっぱい":"頭の中がいっぱいの日は、体を動かす小さなケアが、考えごとの出口になってくれるかもしれません。"
+};
+</script>
+
+<script>
+"use strict";
+/* ================= 姓名判断：画数テーブル（簡易版） ================= */
+/* ひらがな・カタカナ */
+var KANA_STROKES = {
+"あ":3,"い":2,"う":2,"え":2,"お":3,"か":3,"き":4,"く":1,"け":3,"こ":2,"さ":3,"し":1,"す":2,"せ":3,"そ":1,"た":4,"ち":2,"つ":1,"て":1,"と":2,"な":4,"に":3,"ぬ":2,"ね":2,"の":1,"は":3,"ひ":1,"ふ":4,"へ":1,"ほ":4,"ま":3,"み":2,"む":3,"め":2,"も":3,"や":3,"ゆ":2,"よ":2,"ら":2,"り":2,"る":1,"れ":2,"ろ":1,"わ":2,"を":3,"ん":1,
+"が":5,"ぎ":6,"ぐ":3,"げ":5,"ご":4,"ざ":5,"じ":3,"ず":4,"ぜ":5,"ぞ":3,"だ":6,"ぢ":4,"づ":3,"で":3,"ど":4,"ば":5,"び":3,"ぶ":6,"べ":3,"ぼ":6,"ぱ":6,"ぴ":4,"ぷ":7,"ぺ":4,"ぽ":7,
+"ぁ":3,"ぃ":2,"ぅ":2,"ぇ":2,"ぉ":3,"ゃ":3,"ゅ":2,"ょ":2,"っ":1,"ゎ":2,
+"ア":2,"イ":2,"ウ":3,"エ":3,"オ":3,"カ":2,"キ":3,"ク":2,"ケ":3,"コ":2,"サ":3,"シ":3,"ス":2,"セ":3,"ソ":2,"タ":3,"チ":3,"ツ":3,"テ":3,"ト":2,"ナ":2,"ニ":2,"ヌ":2,"ネ":4,"ノ":1,"ハ":2,"ヒ":2,"フ":1,"ヘ":1,"ホ":4,"マ":3,"ミ":3,"ム":2,"メ":2,"モ":3,"ヤ":2,"ユ":2,"ヨ":3,"ラ":2,"リ":2,"ル":2,"レ":2,"ロ":1,"ワ":2,"ヲ":3,"ン":2,
+"ガ":4,"ギ":5,"グ":4,"ゲ":5,"ゴ":4,"ザ":5,"ジ":5,"ズ":4,"ゼ":5,"ゾ":4,"ダ":5,"ヂ":5,"ヅ":5,"デ":5,"ド":4,"バ":4,"ビ":4,"ブ":3,"ベ":3,"ボ":6,"パ":4,"ピ":4,"プ":3,"ペ":3,"ポ":6,
+"ァ":2,"ィ":2,"ゥ":2,"ェ":2,"ォ":2,"ャ":2,"ュ":2,"ョ":2,"ッ":2,"ー":1
+};
+/* よく使われる漢字（常用の画数） */
+var KANJI_STROKES = {
+"一":1,"丁":2,"七":2,"八":2,"九":2,"十":2,"人":2,"入":2,"力":2,"刀":2,"二":2,"乃":2,"又":2,"三":3,"下":3,"上":3,"大":3,"女":3,"子":3,"小":3,"山":3,"川":3,"工":3,"己":3,"干":3,"弓":3,"才":3,"万":3,"丸":3,"久":3,"夕":3,"千":3,"口":3,"土":3,"士":3,"寸":3,"亡":3,"凡":3,"及":3,"丈":3,"与":3,
+"中":4,"井":4,"今":4,"仁":4,"元":4,"内":4,"公":4,"分":4,"切":4,"化":4,"友":4,"太":4,"夫":4,"天":4,"少":4,"心":4,"手":4,"文":4,"日":4,"月":4,"木":4,"水":4,"火":4,"父":4,"片":4,"牛":4,"王":4,"犬":4,"五":4,"互":4,"六":4,"円":4,"引":4,"欠":4,"止":4,"比":4,"毛":4,"氏":4,"仏":4,"介":4,"予":4,"升":4,"丹":4,"戸":4,"方":4,"斗":4,"斤":4,"支":4,"牙":4,"屯":4,
+"田":5,"白":5,"目":5,"石":5,"生":5,"正":5,"本":5,"平":5,"広":5,"弘":5,"民":5,"永":5,"玉":5,"立":5,"礼":5,"冬":5,"北":5,"半":5,"古":5,"市":5,"布":5,"左":5,"右":5,"仕":5,"他":5,"付":5,"代":5,"令":5,"以":5,"由":5,"申":5,"四":5,"央":5,"外":5,"兄":5,"加":5,"功":5,"刊":5,"句":5,"史":5,"司":5,"召":5,"台":5,"叶":5,"号":5,"矢":5,"穴":5,"玄":5,"用":5,"辺":5,"込":5,
+"光":6,"吉":6,"向":6,"好":6,"安":6,"宇":6,"守":6,"宅":6,"寺":6,"早":6,"有":6,"朱":6,"江":6,"池":6,"竹":6,"米":6,"糸":6,"耳":6,"肉":6,"自":6,"至":6,"色":6,"西":6,"多":6,"名":6,"同":6,"各":6,"合":6,"回":6,"因":6,"団":6,"地":6,"在":6,"圭":6,"帆":6,"年":6,"当":6,"成":6,"托":6,"次":6,"此":6,"毎":6,"気":6,"汗":6,"決":6,"老":6,"考":6,"行":6,"衣":6,"血":6,"羽":6,"兆":6,"全":6,"共":6,"再":6,"冰":6,"列":6,"刑":6,"刘":6,"匡":6,
+"佐":7,"克":7,"君":7,"坂":7,"均":7,"声":7,"寿":7,"志":7,"村":7,"杉":7,"汰":7,"沙":7,"沢":7,"良":7,"花":7,"芳":7,"芸":7,"見":7,"角":7,"谷":7,"貝":7,"赤":7,"足":7,"車":7,"近":7,"里":7,"男":7,"町":7,"形":7,"忍":7,"応":7,"快":7,"技":7,"投":7,"抗":7,"折":7,"抜":7,"択":7,"改":7,"攻":7,"李":7,"材":7,"束":7,"条":7,"来":7,"沖":7,"没":7,"決":7,"秀":7,"私":7,"究":7,"言":7,"評":7,"何":7,"佐":7,"佑":7,"体":7,"余":7,"作":7,"克":7,"免":7,"児":7,"兵":7,"初":7,"利":7,"助":7,"励":7,"孝":7,"宏":7,"宋":7,"完":7,"尾":7,"局":7,"希":7,"応":7,"廷":7,"我":7,"戒":7,"戻":7,"房":7,"所":7,"承":7,"技":7,"抄":7,"把":7,"抑":7,"抒":7,"投":7,"抗":7,"折":7,"抜":7,"択":7,"改":7,"攻":7,"李":7,"杏":7,"材":7,"村":7,"束":7,"条":7,"来":7,"歩":8,
+"明":8,"和":8,"佳":8,"京":8,"依":8,"侑":8,"典":8,"奈":8,"季":8,"宗":8,"宜":8,"尚":8,"岳":8,"岸":8,"岩":8,"岬":8,"幸":8,"弥":8,"征":8,"忠":8,"怜":8,"昌":8,"昂":8,"昇":8,"朋":8,"東":8,"松":8,"林":8,"果":8,"枝":8,"枢":8,"欣":8,"武":8,"歩":8,"歯":8,"波":8,"法":8,"直":8,"知":8,"空":8,"竺":8,"芽":8,"若":8,"英":8,"茂":8,"虎":8,"金":8,"長":8,"門":8,"青":8,"雨":8,"雄":8,"拓":9,"奏":9,"美":9,"亮":9,"保":9,"信":9,"俊":9,"修":9,"俐":9,"俐":9,"南":9,"厚":9,"叙":9,"咲":9,"奏":9,"奎":9,"姪":9,"姿":9,"威":9,"宣":9,"宥":9,"室":9,"客":9,"宮":9,"峠":9,"峡":9,"帝":9,"帥":9,"幽":9,"建":9,"彦":9,"律":9,"後":9,"思":9,"恒":9,"恵":9,"恭":9,"拓":9,"拝":9,"拾":9,"指":9,"政":9,"故":9,"施":9,"映":9,"春":9,"昧":9,"昭":9,"是":9,"星":9,"昴":9,"昼":9,"栄":9,"柚":9,"柳":9,"柔":9,"査":9,"柿":9,"柑":9,"柱":9,"栃":9,"染":9,"洋":9,"津":9,"活":9,"浅":9,"浜":9,"海":9,"玲":9,"玻":9,"珀":9,"甚":9,"界":9,"畑":9,"発":9,"皇":9,"盆":9,"相":9,"省":9,"看":9,"真":9,"研":9,"秋":9,"秒":9,"秦":9,"穿":9,"突":9,"窃":9,"紀":9,"約":9,"紅":9,"美":9,"耐":9,"耶":9,"胃":9,"胎":9,"胡":9,"草":9,"茉":9,"莉":9,"勇":10,"凛":15,"莉":10,"真":10,"純":10,"紗":10,"紗":10,"愛":13,
+"健":11,"康":11,"彩":11,"彪":11,"彬":11,"悠":11,"愛":13,"恵":10,"惇":11,"悠":11,"理":11,"唯":11,"啓":11,"國":11,"基":11,"堂":11,"堅":12,"堀":11,"爽":11,"祥":11,"祐":10,"祐":10,"章":11,"望":11,"深":11,"清":11,"涼":11,"淳":12,"凛":15,
+"翔":12,"葵":12,"葉":12,"陽":12,"晴":12,"智":12,"景":12,"晶":12,"朝":12,"結":12,"絵":12,"紫":12,"善":12,"喜":12,"喬":12,"敦":12,"斐":12,"雄":12,"雅":11,"響":20,"響":20,
+"優":17,"穂":15,"穂":15,"聡":14,"聡":14,"碧":14,"碧":14,"綾":14,"綾":14,"颯":14,"颯":14,"颯":14,
+"藤":18,"織":18,"蘭":23,"蘭":23,"櫻":21,"桜":10,"凪":6,"凪":6,"湊":12,"湊":12,"澪":16,"澪":16,"蓮":13,"蓮":13,"蓮":13,
+"鈴":13,"鈴":13,"樹":16,"樹":16,"樹":16,"龍":16,"龍":16,"亀":11,"亀":11,
+"高":10,"高":10,"橋":16,"橋":16,"島":10,"島":10,"崎":11,"崎":11,"野":11,"野":11,"原":10,"原":10,"原":10,
+"田":5,"中":4,"野":11,"村":7,"林":8,"森":12,"池":6,"石":5,"橋":16,"本":5,"松":8,"竹":6,"梅":10,"梅":10,
+"佐":7,"藤":18,"鈴":13,"高":10,"橋":16,"渡":12,"辺":5,"伊":6,"藤":18,"山":3,"本":5,"中":4,"村":7,"小":3,"林":8,"加":5,"藤":18,"吉":6,"田":5,"山":3,"田":5,"佐":7,"藤":18,"前":9,"田":5,"後":9,"藤":18,"藤":18,"原":10,"松":8,"本":5,"井":4,"上":3,"木":4,"村":7,"林":8,"斎":11,"藤":18,"清":11,"水":4,"山":3,"口":3,"森":12,"池":6,"田":5,"橋":16,"本":5,"阿":8,"部":11,"渡":12,"辺":5,"石":5,"井":4,"坂":7,"本":5,"中":4,"島":10,"藤":18,"原":10,"福":13,"田":5,"太":4,"郎":9,"西":6,"村":7,"岡":8,"本":5,"藤":18,"原":10,"三":3,"浦":10,"松":8,"田":5,"竹":6,"内":4,"中":4,"山":3,"山":3,"下":3,"中":4,"島":10,"中":4,"野":11,"平":5,"野":11,"広":5,"瀬":19,"大":3,"谷":7,"長":8,"谷":7,"川":3,"河":8,"野":11,"秋":9,"山":3,"青":8,"木":4,"石":5,"川":3,"福":13,"井":4,"大":3,"野":11,"中":4,"央":5
+};
+function strokeOf(ch){
+  if(KANA_STROKES[ch]!=null) return {n:KANA_STROKES[ch], known:true};
+  if(KANJI_STROKES[ch]!=null) return {n:KANJI_STROKES[ch], known:true};
+  if(/[A-Za-z]/.test(ch)) return {n:6, known:false};
+  if(/[0-9]/.test(ch)) return {n:5, known:false};
+  return {n:8, known:false}; /* テーブル外は標準画数8で代用 */
 }
-function backToForm() {
-document.getElementById('formConfirm').style.display = 'none';
-document.getElementById('formMain').style.display = 'block';
+/* お名前の印象読み：良い・悪いの判定ではなく、画数の並びから「響きと印象の傾向」を読む */
+var NAME_IMPRESSIONS=[
+  {label:"やわらかく、親しみやすい印象", text:"画数の並びからは、声に出したときにやわらかく響き、相手に親しみやすさを感じてもらいやすい印象が読み取れます。初対面の場でも、名前を呼ばれるたびに場の空気が少し和らぐような、あたたかな力を持ったお名前かもしれません。"},
+  {label:"凛として、誠実な印象", text:"画数の並びからは、凛とした芯の強さと誠実さが伝わりやすい印象が読み取れます。自己紹介や署名の瞬間に、落ち着いた信頼感を届けやすいお名前かもしれません。丁寧な言葉づかいと合わせると、その印象がさらに深まりそうです。"},
+  {label:"明るく、元気を届ける印象", text:"画数の並びからは、明るく前向きなエネルギーが伝わりやすい印象が読み取れます。名前を呼ばれる場面で、周りの気持ちまで少し軽くしてしまうような、太陽のような力を持ったお名前かもしれません。"},
+  {label:"穏やかで、安心感のある印象", text:"画数の並びからは、穏やかで安心感のある印象が読み取れます。長く付き合うほど良さが伝わっていくタイプのお名前で、落ち着いた場面や、大切な人との関係の中で、その良さがじんわりと広がっていきそうです。"},
+  {label:"品がよく、丁寧な印象", text:"画数の並びからは、品の良さと丁寧さが伝わりやすい印象が読み取れます。言葉を選ぶ場面や、改まった場面でも自然と馴染みやすいお名前かもしれません。その丁寧さは、あなたの人柄そのものを映しているようです。"},
+  {label:"個性が光る、印象に残る響き", text:"画数の並びからは、一度聞いたら印象に残りやすい、個性のある響きが読み取れます。自己表現の場面や、新しい出会いの場面で、名前があなたの背中をそっと押してくれるかもしれません。"}
+];
+function nameImpression(total){
+  return NAME_IMPRESSIONS[total % NAME_IMPRESSIONS.length];
 }
-function submitForm() {
-const btn = document.getElementById('submitBtn');
-btn.disabled = true;
-btn.innerText = '送信しています…';
-const d = collectForm();
-fetch(GAS_URL_V2, {
-method: 'POST',
-mode: 'no-cors',
-headers: { 'Content-Type': 'text/plain'},
-body: JSON.stringify(d)
-}).then(function() {
-document.getElementById('doneText').innerText = lastSubmitText;
-document.getElementById('formConfirm').style.display = 'none';
-document.getElementById('formDone').style.display = 'block';
-window.scrollTo(0, document.getElementById('secForm').offsetTop - 10);
-}).catch(function() {
-document.getElementById('formConfirm').style.display = 'none';
-document.getElementById('formFail').style.display = 'block';
-btn.disabled = false;
-btn.innerText = 'この内容で送信する';
+
+/* ================= 状態 ================= */
+var state = {
+  gender:null, blood:null, color:null, food:null, place:null,
+  mood:null, want:null, focus:null, rest:null, aroma:null, distance:null, holiday:null
+};
+var currentStep = 1;
+
+function buildChips(id, items, key, opts){
+  opts = opts||{};
+  var box=document.getElementById(id);
+  box.innerHTML="";
+  items.forEach(function(it){
+    var label = (typeof it==="string")? it : it.label;
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent="";
+    if(opts.swatch && it.css){
+      var d=document.createElement("span"); d.className="dot"; d.style.background=it.css; b.appendChild(d);
+    }
+    b.appendChild(document.createTextNode(label));
+    b.addEventListener("click", function(){
+      state[key]=it;
+      var sibs=box.querySelectorAll(".chip");
+      for(var i=0;i<sibs.length;i++) sibs[i].classList.remove("sel");
+      b.classList.add("sel");
+    });
+    box.appendChild(b);
+  });
+}
+buildChips("chips-gender", GENDERS, "gender");
+buildChips("chips-blood", BLOODS, "blood");
+buildChips("chips-color", COLORS, "color", {swatch:true});
+buildChips("chips-food", FOODS, "food");
+buildChips("chips-place", PLACES, "place");
+buildChips("chips-mood", MOODS, "mood");
+buildChips("chips-want", WANTS, "want");
+buildChips("chips-focus", FOCUSES, "focus");
+buildChips("chips-rest", RESTS, "rest");
+buildChips("chips-aroma", AROMAS, "aroma");
+buildChips("chips-distance", DISTANCES, "distance");
+buildChips("chips-holiday", HOLIDAYS, "holiday");
+
+/* ================= 画面遷移 ================= */
+function showView(id){
+  var views=document.querySelectorAll(".view");
+  for(var i=0;i<views.length;i++) views[i].classList.remove("active");
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+var STEP_TITLES={1:"STEP 1　基本情報",2:"STEP 2　好み",3:"STEP 3　今の状態",4:"STEP 4　整え方"};
+function goStep(n){
+  currentStep=n;
+  var panels=document.querySelectorAll(".step-panel");
+  for(var i=0;i<panels.length;i++) panels[i].classList.toggle("active", +panels[i].getAttribute("data-step")===n);
+  document.getElementById("progress-title").textContent=STEP_TITLES[n];
+  document.getElementById("progress-count").textContent=n+" / 4";
+  document.getElementById("progress-fill").style.width=(n*25)+"%";
+  var dots=document.querySelectorAll(".progress-dots span");
+  for(var j=0;j<dots.length;j++) dots[j].classList.toggle("on", +dots[j].getAttribute("data-dot")<=n);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function showErr(n, show){
+  document.getElementById("err-"+n).classList.toggle("show", show);
+  if(show) document.getElementById("err-"+n).scrollIntoView({behavior:"smooth", block:"center"});
+}
+/* ================= 生年月日（年・月・日の数字入力） ================= */
+function digitsOnly(v){
+  return String(v).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
+}
+[["birth-year",4,"birth-month"],["birth-month",2,"birth-day"],["birth-day",2,null]].forEach(function(cfg){
+  var el=document.getElementById(cfg[0]);
+  el.addEventListener("input", function(){
+    var v=digitsOnly(el.value).slice(0,cfg[1]);
+    if(el.value!==v) el.value=v;
+    if(v.length===cfg[1] && cfg[2]) document.getElementById(cfg[2]).focus();
+  });
 });
+function readBirth(){
+  var ys=document.getElementById("birth-year").value.trim();
+  var ms=document.getElementById("birth-month").value.trim();
+  var ds=document.getElementById("birth-day").value.trim();
+  if(!ys || !ms || !ds) return {ok:false, msg:"生年月日を、年・月・日の順にすべて入力してください。"};
+  var Y=+ys, M=+ms, D=+ds;
+  if(ys.length!==4 || Y<1930 || Y>2026) return {ok:false, msg:"「年」は1930年から2026年の間で、4桁の半角数字で入力してください。"};
+  if(M<1 || M>12) return {ok:false, msg:"「月」は1から12の間で入力してください。"};
+  var dim=new Date(Y, M, 0).getDate();
+  if(D<1 || D>dim) return {ok:false, msg:"その日付は存在しないようです。"+M+"月は"+dim+"日までですので、「日」を確認してみてください。"};
+  return {ok:true, y:Y, m:M, d:D, str:Y+"-"+("0"+M).slice(-2)+"-"+("0"+D).slice(-2)};
 }
-function copyDone() {
-const msg = 'コピーしました。メモアプリなどに貼り付けて保存できます。';
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(lastSubmitText).then(function() { alert(msg); }).catch(function() { fbCopy(lastSubmitText, msg); });
-} else {
-fbCopy(lastSubmitText, msg);
+function fullName(){
+  return (document.getElementById("uname-sei").value.trim() + document.getElementById("uname-mei").value.trim());
 }
+function validateStep(n){
+  if(n===1){
+    var rb=readBirth();
+    var berr=document.getElementById("err-birth");
+    berr.textContent = rb.ok ? "" : rb.msg;
+    berr.classList.toggle("show", !rb.ok);
+    var missing=[];
+    if(!state.gender) missing.push("性別");
+    if(!fullName()) missing.push("お名前");
+    if(!state.blood) missing.push("血液型");
+    var ok = rb.ok && missing.length===0;
+    if(!ok && missing.length>0){
+      document.getElementById("err-1").textContent = missing.join("・")+"も入力してください。";
+    }
+    showErr(1, !ok && missing.length>0);
+    if(!rb.ok) berr.scrollIntoView({behavior:"smooth", block:"center"});
+    return ok;
+  }
+  if(n===2){ var ok2 = state.color && state.food && state.place; showErr(2,!ok2); return !!ok2; }
+  if(n===3){ var ok3 = state.mood && state.want && state.focus; showErr(3,!ok3); return !!ok3; }
+  if(n===4){ var ok4 = state.rest && state.aroma && state.distance && state.holiday; showErr(4,!ok4); return !!ok4; }
+  return true;
 }
-function makeImage() {
-const fs = 30, lh = 47, pad = 44, W = 820;
-const cv = document.createElement('canvas');
-let ctx = cv.getContext('2d');
-ctx.font = fs + 'px sans-serif';
-const wrapped = [];
-lastSubmitText.split('\n').forEach(function(ln) {
-if (!ln) { wrapped.push(''); return; }
-let cur = '';
-for (const ch of ln) {
-if (ctx.measureText(cur + ch).width > W - pad * 2) { wrapped.push(cur); cur = ch; }
-else cur += ch;
-}
-wrapped.push(cur);
+document.getElementById("btn-start").addEventListener("click", function(){
+  showView("view-form"); goStep(1);
 });
-cv.width = W;
-cv.height = wrapped.length * lh + pad * 2;
-ctx = cv.getContext('2d');
-ctx.fillStyle = '#fffdf8';
-ctx.fillRect(0, 0, cv.width, cv.height);
-ctx.fillStyle = '#333333';
-ctx.font = fs + 'px sans-serif';
-ctx.textBaseline = 'top';
-wrapped.forEach(function(ln, i) { ctx.fillText(ln, pad, pad + i * lh); });
-document.getElementById('doneImg').src = cv.toDataURL('image/png');
-const wrap = document.getElementById('doneImgWrap');
-wrap.style.display = 'block';
-wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+document.querySelectorAll("[data-back-home]").forEach(function(b){
+  b.addEventListener("click", function(){ showView("view-home"); });
+});
+document.querySelectorAll("[data-next]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var cur=+b.closest(".step-panel").getAttribute("data-step");
+    if(validateStep(cur)) goStep(+b.getAttribute("data-next"));
+  });
+});
+document.querySelectorAll("[data-prev]").forEach(function(b){
+  b.addEventListener("click", function(){ goStep(+b.getAttribute("data-prev")); });
+});
+
+/* ================= 計算ロジック ================= */
+function getZodiac(m, d){
+  for(var i=0;i<ZODIAC.length;i++){
+    var z=ZODIAC[i];
+    var afterFrom = (m>z.from[0]) || (m===z.from[0] && d>=z.from[1]);
+    var beforeTo = (m<z.to[0]) || (m===z.to[0] && d<=z.to[1]);
+    if(z.from[0]<=z.to[0]){ if(afterFrom && beforeTo) return z; }
+    else { if(afterFrom || beforeTo) return z; }
+  }
+  return ZODIAC[0];
 }
+function lifePath(dateStr){
+  var digits=dateStr.replace(/-/g,"").split("").map(Number);
+  var sum=digits.reduce(function(a,b){return a+b;},0);
+  while(sum>9 && sum!==11 && sum!==22){
+    sum=String(sum).split("").map(Number).reduce(function(a,b){return a+b;},0);
+  }
+  return sum;
+}
+function nameStrokes(name){
+  var clean=name.replace(/[\s　]+/g,"");
+  var total=0, unknown=0, per=[];
+  for(var i=0;i<clean.length;i++){
+    var s=strokeOf(clean[i]);
+    total+=s.n; if(!s.known) unknown++;
+    per.push(clean[i]+" "+s.n+"画");
+  }
+  return {total:total, unknown:unknown, per:per, clean:clean};
+}
+function mainElement(){
+  var votes={};
+  [state.color, state.food, state.place].forEach(function(x){ if(x&&x.el) votes[x.el]=(votes[x.el]||0)+1; });
+  var best=null, bestN=-1, tie=[];
+  for(var k in votes){ if(votes[k]>bestN){bestN=votes[k]; best=k; tie=[k];} else if(votes[k]===bestN){ tie.push(k); } }
+  /* 同票の場合は色の五行を優先（色は感性の直球の表れとする） */
+  if(tie.length>1 && tie.indexOf(state.color.el)>=0) best=state.color.el;
+  return {el:best, votes:votes};
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ================= 結果生成 ================= */
+function buildResult(){
+  var name=fullName();
+  var rb=readBirth();
+  var birth=rb.str;
+  var zodiac=getZodiac(rb.m, rb.d);
+  var lp=lifePath(birth);
+  var num=NUMBERS[lp];
+  var ns=nameStrokes(name);
+  var imp=nameImpression(ns.total);
+  var me=mainElement();
+  var gyo=GOGYO[me.el];
+  var bloodKey = state.blood; /* string */
+  var blood=BLOOD_INFO[bloodKey];
+  var elInfo=ELEMENT_INFO[zodiac.el];
+  var displayName = ns.clean || name;
+
+  document.getElementById("result-title").textContent = displayName+"さんのリーディング結果";
+
+  var html="";
+  /* サマリー */
+  html+='<section class="summary-card"><p class="s-name">'+esc(displayName)+' さん</p><dl class="summary-grid">'
+    +'<div><dt>星座</dt><dd>'+zodiac.name+'（'+zodiac.el+'のエレメント）</dd></div>'
+    +'<div><dt>ライフパスナンバー</dt><dd>'+lp+'・'+num.theme+'</dd></div>'
+    +'<div><dt>お名前の印象</dt><dd>'+imp.label+'</dd></div>'
+    +'<div><dt>主となる五行</dt><dd>'+me.el+'の気</dd></div>'
+    +'</dl></section>';
+
+  /* ① 基本気質 */
+  html+='<article class="rcard"><span class="rnum">READING 01</span><h3>あなたの基本気質</h3>'
+    +'<p class="rsub">'+zodiac.name+'／守護星：'+zodiac.planet+'／キーワード：'+zodiac.key+'</p>'
+    +'<p>'+zodiac.text+'</p><p>'+zodiac.strength+'</p>'
+    +'<p><b>'+zodiac.el+'のエレメント ― '+elInfo.trait+'。</b>'+elInfo.text+'</p>'
+    +'<p>'+zodiac.care+'</p></article>';
+
+  /* ② 数秘 */
+  html+='<article class="rcard"><span class="rnum">READING 02</span><h3>あなたの数字</h3>'
+    +'<p class="rsub">ライフパスナンバー '+lp+'「'+num.theme+'」― '+num.title+'</p>'
+    +'<p>'+num.text+'</p><p><b>才能・魅力：</b>'+num.talent+'</p>'
+    +'<p>この数字は、生年月日のすべての数字を足して導いた「人生のテーマを表す数字」と言われています。日々の選択で迷ったときは、'+lp+'のテーマ「'+num.theme+'」を、やさしい物差しの一つにしてみるのもいいですね。合っていても、少し違っていても大丈夫。あくまで、あなたが心地よく進むためのヒントとして受け取ってみてください。</p></article>';
+
+  /* ③ お名前の印象 */
+  html+='<article class="rcard"><span class="rnum">READING 03</span><h3>お名前から見た、あなたの印象</h3>'
+    +'<p class="rsub">'+imp.label+'（総画 '+ns.total+'画・参考）</p>'
+    +'<div class="tags">'+ns.per.map(function(p){return '<span class="tag">'+esc(p)+'</span>';}).join("")+'</div>'
+    +'<p>'+imp.text+'</p>'
+    +'<p>お名前は、毎日いちばん多く呼ばれる「あなたの音」。'+esc(displayName)+'という響きには、あなたらしさがぎゅっと詰まっているように感じられます。自分の名前を声に出して呼んでみると、少し背筋が伸びるような感覚があるかもしれません。その感覚も、大切なサインの一つです。</p>'
+    +'<p style="font-size:.84rem;color:var(--ink-soft)">※入力された文字の画数をもとにした、印象の読み解きです。画数の数え方は流派により異なる場合があります'+(ns.unknown>0?'。一部の文字（'+ns.unknown+'文字）については、一般的な画数をもとに数えています':'')+'。</p>'
+    +'</article>';
+
+  /* ④ 五行 */
+  html+='<article class="rcard"><span class="rnum">READING 04</span><h3>五行から見る体質ヒント</h3>'
+    +'<p class="rsub">主となる五行：'+me.el+'の気（好きな色・食べ物・落ち着く場所から読み取りました）</p>'
+    +'<p>'+gyo.body+'</p>'
+    +'<div class="mini-cols">'
+    +'<div class="mini-box"><b>食のヒント</b><p>'+gyo.food+'</p></div>'
+    +'<div class="mini-box"><b>美容のヒント</b><p>'+gyo.beauty+'</p></div>'
+    +'<div class="mini-box"><b>おすすめの香り</b><p>'+gyo.aroma+'</p></div>'
+    +'<div class="mini-box"><b>やさしく労わりたいところ</b><p>'+gyo.care+'あくまで心地よく過ごすためのヒントとして、気になるところは無理のない範囲で労わってあげてくださいね。</p></div>'
+    +'</div>'
+    +'<p style="margin-top:12px">'+AROMA_READING[state.aroma]+'</p></article>';
+
+  /* ⑤ 血液型 */
+  html+='<article class="rcard"><span class="rnum">READING 05</span><h3>血液型の魅力と整え方</h3>'
+    +'<p class="rsub">'+bloodKey+' ― 魅力は「'+blood.charm+'」</p>'
+    +'<p>'+blood.text+'</p><p><b>リセット法：</b>'+blood.reset+'</p>'
+    +'<p>休むときの理想に選んだ「'+state.rest+'」は、'+(bloodKey==="わからない"?'あなたの回復パターンとも':bloodKey+'の回復パターンとも')+'相性のよい過ごし方です。休む予定を先にカレンダーへ入れてしまうのが、実行のコツかもしれません。</p></article>';
+
+  /* ⑥ 追い風テーマ */
+  html+='<article class="rcard"><span class="rnum">READING 06</span><h3>いまの追い風テーマ</h3>'
+    +'<p class="rsub">今の気分 × ほしい状態から読みました</p>'
+    +'<p>'+MOOD_READING[state.mood]+'</p>'
+    +'<p>'+WANT_READING[state.want]+'</p>'
+    +'<p>'+DISTANCE_READING[state.distance]+'</p>'
+    +'<p>追い風のテーマは「'+num.theme+'×'+me.el+'の気」。'+zodiac.name+'の'+zodiac.key+'を土台に、今は無理に大きく動くより、追い風の方向へ小さく舵を切ってみるのが良さそうな時期かもしれません。休日の過ごし方として選んだ「'+state.holiday+'」も、その小さな舵切りのひとつになりそうです。よかったら近いうちに、予定へそっと入れてみてくださいね。</p></article>';
+
+  /* ⑦ ケア提案 */
+  html+='<article class="rcard"><span class="rnum">READING 07</span><h3>整えたいことへのケア提案</h3>'
+    +'<p class="rsub">テーマ：「'+state.focus+'」</p>'
+    +'<p>'+FOCUS_CARE[state.focus]+'</p>'
+    +'<p>五行では今のあなたは「'+me.el+'の気」が主役のようです。香りは、'+gyo.aroma.split("。")[0]+'がおすすめです。ケアの時間にそっと取り入れてみると、全体のバランスが整いやすくなるかもしれません。セルフケアは「完璧にやる」より「気持ちいい範囲で続ける」ことが、いちばんの近道になりそうです。</p></article>';
+
+  /* ⑧ ラッキー */
+  var luckyCss = state.color.css;
+  html+='<article class="rcard"><span class="rnum">READING 08</span><h3>ラッキーカラーとラッキーアクション</h3>'
+    +'<div class="lucky-row">'
+    +'<div class="lucky-swatch"><div class="sw" style="background:'+luckyCss+'"></div><b>'+state.color.label+'</b><span>あなたの好きな色。そのまま身につけるのが、いちばん自然な味方になってくれそうです</span></div>'
+    +'<div class="lucky-swatch"><div class="sw" style="background:'+({木:"#7fae7a",火:"#d96a4e",土:"#d9b96a",金:"#e8e4da",水:"#4a6b9c"})[me.el]+'"></div><b>'+gyo.color+'</b><span>五行「'+me.el+'」を助ける色。小物から取り入れてみてください</span></div>'
+    +'</div>'
+    +'<p style="margin-top:14px"><b>ラッキーアクション：</b>今週のうちに一度、休日の過ごし方に選んだ「'+state.holiday+'」を実際にやってみるのはいかがでしょう。からだの状態がほんの少し変わると、気持ちもついてきやすくなります。加えて、落ち着く場所に選んだ「'+state.place.label+'」の空気を思い浮かべながら、深呼吸を3回。それだけでも、気持ちの切り替えスイッチが入りやすくなりそうです。</p>'
+    +'<p>ラッキーフードは「'+state.food.label+'」。好きなものを美味しく食べる時間そのものが、五行の巡りを整えるケアにもなってくれるかもしれません。</p></article>';
+
+  /* ⑨ ちいさな労りアクション */
+  var care=SMALL_CARE[state.focus];
+  var moodNote=MOOD_CARE_NOTE[state.mood]||"小さなことほど、毎日のがんばりにそっと効いてくれることがあります。今日の分は、これだけで十分です。";
+  html+='<section class="care-action"><span class="rnum">READING 09</span><h3>今日のあなたへの、ちいさな労りアクション</h3>'
+    +'<p>読み解きの締めに、今日からできる小さな労りを1つだけお渡しします。所要時間は5分ほど。あなたが整えたいと感じているところに合わせた内容です。</p>'
+    +'<div class="action-box"><b>'+care.title+'</b><p>'+care.text+'</p></div>'
+    +'<p>'+moodNote+'</p></section>';
+
+  /* ⑩ 一言 */
+  html+='<section class="one-word"><img src="assets/minifuji-fortune.png" alt="ミニふじくん" /><h3>ミニふじくんからの一言</h3>'
+    +'<p>'+esc(displayName)+'さん、最後まで答えてくれてありがとう。'+zodiac.name+'の'+zodiac.key+'と、数字'+lp+'の「'+num.theme+'」を持つあなたは、芯の強い人のようです。最近感じている気持ちの揺れも、からだの疲れも、あなたがここまで頑張ってきた証拠です。どうか、その頑張りを認めてあげてくださいね。まずは温かい飲み物を一杯、そして深呼吸をひとつ。からだが整ってくると、心も少しずつついてきてくれるはず。ぼくはいつでも、ここで待っているからね。</p></section>';
+
+  /* 締め：アファメーション（宣言形の一文を、3回唱える） */
+  var aff=pickAffirmation();
+  html+='<section class="affirmation"><span class="rnum">AFFIRMATION</span><h3>最後に、あなたへのアファメーション</h3>'
+    +'<div class="affirm-head"><img src="assets/minifuji-fortune.png" alt="ミニふじくん" /><p>鑑定の締めくくりに、ミニふじくんから言葉の贈りものです。アファメーションは、望む状態を「もうそうなった」形で言い切る、自分のための宣言。ここでは遠慮なく、言い切る形でお渡しします。大切なのは、同じ言葉を3回唱えること。一度読むだけではなく、深呼吸をしながら、ゆっくり3回くり返してみてください。心の中でも、声に出しても大丈夫。唱えるたびに、言葉が少しずつ心に馴染んでいくはずです。</p></div>'
+    +'<div class="affirm-bubble"><p>「'+aff+'」</p><span class="affirm-count">この一文を、ゆっくり 3 回</span></div>'
+    +'<p class="affirm-note">唱え終わったら、深呼吸をひとつ。それだけで、今日の鑑定はおしまいです。あなたの毎日が、少しずつでもやさしい方へ巡っていきますように。</p></section>';
+
+  document.getElementById("result-body").innerHTML=html;
+}
+
+/* ================= 占うボタン ================= */
+var READING_MSGS=["星の配置を読み取っています","数字の巡りを数えています","お名前の画数を重ねています","五行のバランスを見ています","水晶が澄んできました…"];
+document.getElementById("btn-fortune").addEventListener("click", function(){
+  if(!validateStep(4)) return;
+  showView("view-reading");
+  var msgEl=document.getElementById("reading-msg");
+  var idx=0; msgEl.textContent=READING_MSGS[0];
+  var timer=setInterval(function(){ idx=(idx+1)%READING_MSGS.length; msgEl.textContent=READING_MSGS[idx]; }, 650);
+  setTimeout(function(){
+    clearInterval(timer);
+    buildResult();
+    showView("view-result");
+  }, 2900);
+});
+document.getElementById("btn-retry").addEventListener("click", function(){
+  showView("view-home");
+});
 </script>
 </body>
 </html>
