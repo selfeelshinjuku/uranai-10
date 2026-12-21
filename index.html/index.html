@@ -286,6 +286,51 @@ input[type="text"]:focus{outline:2px solid var(--gold);outline-offset:1px;border
 .result-foot{margin-top:22px;text-align:center}
 footer{padding:8px 18px 34px;text-align:center;color:var(--ink-soft);font-size:.76rem;line-height:1.8;max-width:680px;margin:0 auto}
 </style>
+
+<style>
+/* ===== デザイン試作: 結果カードのメリハリ ===== */
+.summary-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#3b2a4a,#6b4a7a 55%,#d96c2c 130%)!important;color:#fdf6e7!important;border:none!important}
+.summary-card .s-name{color:#fff!important}
+.summary-card dt{color:#f3d9b8!important}
+.summary-card dd{color:#fff!important}
+.summary-mascot{position:absolute;right:10px;bottom:0;width:92px;opacity:.95;pointer-events:none}
+@keyframes fujiFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.rcard{position:relative;border-radius:20px!important;padding:22px 20px 18px!important;margin:18px 0!important;border:1px solid rgba(0,0,0,.06)!important;box-shadow:0 6px 18px rgba(80,50,20,.08);overflow:hidden}
+.rcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--accent,#d96c2c)}
+.rcard h3{display:flex;align-items:center;gap:10px;font-size:1.18rem!important}
+.rcard .card-mascot{width:40px;height:40px;object-fit:contain;flex:none;}
+.rcard .rnum{color:var(--accent,#d96c2c)!important;letter-spacing:.22em}
+.rcard p{line-height:1.95!important}
+.rcard p:first-of-type{font-size:1.02rem}
+.rcard b{background:linear-gradient(transparent 62%,rgba(255,205,120,.55) 62%);padding:0 2px}
+.rcard.theme-0{--accent:#d96c2c;background:#fff8f1}
+.rcard.theme-1{--accent:#7a5aa6;background:#f7f2fc}
+.rcard.theme-2{--accent:#4a7a9c;background:#f0f6fa}
+.rcard.theme-3{--accent:#5a8a5f;background:#f2f8f1}
+.rcard.theme-4{--accent:#c25a7a;background:#fdf2f5}
+.rcard.theme-5{--accent:#b8862e;background:#fdf8ec}
+.more-btn{display:inline-block;margin-top:6px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--accent,#d96c2c);background:#fff;color:var(--accent,#d96c2c);font-weight:700;cursor:pointer;font-size:.9rem}
+.rcard.collapsed .foldable{display:none}
+
+@media (prefers-reduced-motion:reduce){.summary-mascot,.rcard .card-mascot,.one-word img,.affirm-head img{animation:none}}
+html,body{overflow-x:hidden;max-width:100%}
+</style>
+<style>
+.recommend-box{margin:22px 0;padding:22px 20px;border-radius:20px;background:linear-gradient(160deg,#fff8f1,#f7f2fc);border:1px solid rgba(217,108,44,.25)}
+.recommend-head{display:flex;gap:14px;align-items:center}
+.recommend-head img{width:74px;flex:none}
+.recommend-head p{margin:0;line-height:1.8}
+.recommend-open{margin-top:14px}
+.rec-patterns{display:none;margin-top:16px;gap:14px}
+.rec-patterns.open{display:grid}
+.rec-card{background:#fff;border-radius:16px;padding:18px;border:1px solid rgba(0,0,0,.06);box-shadow:0 4px 14px rgba(80,50,20,.07)}
+.rec-card .rec-tag{font-size:.78rem;font-weight:900;letter-spacing:.14em;color:#d96c2c}
+.rec-card h4{margin:6px 0 4px;font-size:1.12rem}
+.rec-card p{margin:6px 0;line-height:1.85}
+.rec-price{font-weight:900}
+.rec-btn{display:inline-block;margin-top:10px;padding:12px 20px;border-radius:999px;background:#d96c2c;color:#fff!important;text-decoration:none;font-weight:800}
+.rec-note{font-size:.85rem;color:#7a6a5c}
+</style>
 </head>
 <body>
 
@@ -462,7 +507,7 @@ footer{padding:8px 18px 34px;text-align:center;color:var(--ink-soft);font-size:.
       <div class="crystal"></div>
       <div class="crystal-base"></div>
     </div>
-    <img class="mini" src="assets/minifuji-fortune.png" alt="リーディング中のミニふじくん" />
+    <img class="mini" src="assets/minifuji-crystal-anim.webp" alt="水晶玉に両手をかざしてリーディング中のミニふじくん" />
     <h2>水晶リーディング中…</h2>
     <p class="rmsg" id="reading-msg">星の配置を読み取っています</p>
     <p class="rdots">● ● ●</p>
@@ -480,11 +525,22 @@ footer{padding:8px 18px 34px;text-align:center;color:var(--ink-soft);font-size:.
 
   <section class="salon-bridge">
     <h3>からだの声に気づいたら</h3>
-    <p>この鑑定で「ちょっと整えたいな」と感じたところは、あなたのからだがそっと送ってくれているサインかもしれません。からだの声に気づいたら、セルフィール新宿で整える時間もどうぞ。西新宿のプライベートサロンで、ボディケアやオイルマッサージ、フェイシャルなど、その日の状態に合わせたケアをご用意しています。無理のない範囲で、自分を労わる選択肢のひとつに加えてみてくださいね。</p>
+    <p>この鑑定で「ちょっと整えたいな」と感じたところは、あなたのからだがそっと送ってくれているサインかもしれません。からだの声に気づいたら、セルフィール新宿で整える時間もどうぞ。西新宿のプライベートサロンで、ボディケアやオイルトリートメント、フェイシャルなど、その日の状態に合わせたケアをご用意しています。無理のない範囲で、自分を労わる選択肢のひとつに加えてみてくださいね。</p>
     <div class="btns">
-      <a class="btn" href="https://selfeel-2026.jimdofree.com/" target="_blank" rel="noopener">セルフィール新宿のサイトを見る</a>
+      <a class="btn" href="https://selfeel.net/" target="_blank" rel="noopener">セルフィール新宿のサイトを見る</a>
       <a class="btn gold" href="https://selfeelshinjuku.github.io/yoyaku2/" target="_blank" rel="noopener">予約フォームへ</a>
     </div>
+  </section>
+
+  <section class="recommend-box" id="recommend-box">
+    <div class="recommend-head">
+      <img id="recommend-mascot" src="data:image/webp;base64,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" alt="コンシェルジュのミニふじくん" style="border-radius:50%;aspect-ratio:1;object-fit:cover" />
+      <p><b>今のあなたを整えるなら、</b><br>
+      鑑定結果から、今のあなたに合いそうなコースのご案内もできます。
+      よかったら、のぞいてみてくださいね。</p>
+    </div>
+    <button class="btn recommend-open" type="button" id="recommend-open">おすすめコースを見てみる</button>
+    <div class="rec-patterns" id="rec-patterns"></div>
   </section>
 
   <div class="rt-reaction" id="rt-reaction">
@@ -988,6 +1044,49 @@ function lifePath(dateStr){
   }
   return sum;
 }
+
+/* ===== ブラッシュアップ試作: 個人年・今日の数字 ===== */
+var PERSONAL_YEAR = {
+  1:{theme:"はじまりの年", text:"新しい種をまくのに向いた年と言われます。小さく始めたことが、数年かけて育っていく流れです。"},
+  2:{theme:"育てる年", text:"人との関係や、まいた種を静かに育てるのに向いた年と言われます。急がず、待つことも力になります。"},
+  3:{theme:"広がる年", text:"表現や交流が広がりやすい年と言われます。楽しむことを後回しにしないのが追い風のコツです。"},
+  4:{theme:"整える年", text:"暮らしや体の土台を整えるのに向いた年と言われます。地味な積み重ねが、後の安心につながります。"},
+  5:{theme:"変わる年", text:"環境や気持ちに変化が起きやすい年と言われます。流れに身を任せつつ、体はしっかり休ませて。"},
+  6:{theme:"愛情の年", text:"家族や大切な人との時間が深まりやすい年と言われます。自分を労わることも、愛情のうちです。"},
+  7:{theme:"見つめる年", text:"内側と向き合い、学びを深めるのに向いた年と言われます。一人の静かな時間が力になります。"},
+  8:{theme:"実りの年", text:"これまでの積み重ねが形になりやすい年と言われます。受け取ることにも、遠慮はいりません。"},
+  9:{theme:"手放す年", text:"古いものを手放し、次の周期へ準備する年と言われます。軽くなることが、次の始まりを呼びます。"}
+};
+function reduceNum(n){ while(n>9){ n=String(n).split("").map(Number).reduce(function(a,b){return a+b;},0); } return n; }
+function personalNumbers(rb){
+  var now=new Date();
+  var py=reduceNum(rb.m+rb.d+String(now.getFullYear()).split("").map(Number).reduce(function(a,b){return a+b;},0));
+  var pd=reduceNum(py+(now.getMonth()+1)+now.getDate());
+  return {year:py, day:pd, today:(now.getMonth()+1)+"月"+now.getDate()+"日"};
+}
+function lifePathProcess(dateStr){
+  var digits=dateStr.replace(/-/g,"").split("").filter(function(d){return d!=="0";});
+  var sum=digits.map(Number).reduce(function(a,b){return a+b;},0);
+  var steps=[digits.join("+")+" = "+sum];
+  while(sum>9 && sum!==11 && sum!==22){
+    var parts=String(sum).split("");
+    sum=parts.map(Number).reduce(function(a,b){return a+b;},0);
+    steps.push(parts.join("+")+" = "+sum);
+  }
+  return steps.join("　→　");
+}
+
+
+/* ===== 五行は生年月日から（九星気学・本命星） ===== */
+var HONMEI={1:{name:"一白水星",el:"水"},2:{name:"二黒土星",el:"土"},3:{name:"三碧木星",el:"木"},4:{name:"四緑木星",el:"木"},5:{name:"五黄土星",el:"土"},6:{name:"六白金星",el:"金"},7:{name:"七赤金星",el:"金"},8:{name:"八白土星",el:"土"},9:{name:"九紫火星",el:"火"}};
+function honmeiStar(rb){
+  var y=rb.y;
+  if(rb.m<2 || (rb.m===2 && rb.d<4)) y-=1; /* 立春（2月4日ごろ）前は前年扱い */
+  var root=reduceNum(String(y).split("").map(Number).reduce(function(a,b){return a+b;},0));
+  var star=11-root; if(star>9) star-=9;
+  return {star:star,name:HONMEI[star].name,el:HONMEI[star].el,year:y};
+}
+
 function nameStrokes(name){
   var clean=name.replace(/[\s　]+/g,"");
   var total=0, unknown=0, per=[];
@@ -1019,12 +1118,16 @@ function buildResult(){
   var num=NUMBERS[lp];
   var ns=nameStrokes(name);
   var imp=nameImpression(ns.total);
-  var me=mainElement();
+  var likeMe=mainElement();
+  var honmei=honmeiStar(rb);
+  var me={el:honmei.el};
   var gyo=GOGYO[me.el];
   var bloodKey = state.blood; /* string */
   var blood=BLOOD_INFO[bloodKey];
   var elInfo=ELEMENT_INFO[zodiac.el];
   var displayName = ns.clean || name;
+  var pn=personalNumbers(rb);
+  var pyInfo=PERSONAL_YEAR[pn.year];
 
   document.getElementById("result-title").textContent = displayName+"さんのリーディング結果";
 
@@ -1034,7 +1137,9 @@ function buildResult(){
     +'<div><dt>星座</dt><dd>'+zodiac.name+'（'+zodiac.el+'のエレメント）</dd></div>'
     +'<div><dt>ライフパスナンバー</dt><dd>'+lp+'・'+num.theme+'</dd></div>'
     +'<div><dt>お名前の印象</dt><dd>'+imp.label+'</dd></div>'
-    +'<div><dt>主となる五行</dt><dd>'+me.el+'の気</dd></div>'
+    +'<div><dt>主となる五行</dt><dd>'+me.el+'の気（'+honmei.name+'）</dd></div>'
+    +'<div><dt>今年の個人年</dt><dd>'+pn.year+'・'+pyInfo.theme+'</dd></div>'
+    +'<div><dt>今日の数字</dt><dd>'+pn.day+'</dd></div>'
     +'</dl></section>';
 
   /* ① 基本気質 */
@@ -1047,6 +1152,7 @@ function buildResult(){
   /* ② 数秘 */
   html+='<article class="rcard"><span class="rnum">READING 02</span><h3>あなたの数字</h3>'
     +'<p class="rsub">ライフパスナンバー '+lp+'「'+num.theme+'」― '+num.title+'</p>'
+    +'<p style="font-size:.88rem;color:var(--ink-soft)">計算：'+lifePathProcess(birth)+'</p>'
     +'<p>'+num.text+'</p><p><b>才能・魅力：</b>'+num.talent+'</p>'
     +'<p>この数字は、生年月日のすべての数字を足して導いた「人生のテーマを表す数字」と言われています。日々の選択で迷ったときは、'+lp+'のテーマ「'+num.theme+'」を、やさしい物差しの一つにしてみるのもいいですね。合っていても、少し違っていても大丈夫。あくまで、あなたが心地よく進むためのヒントとして受け取ってみてください。</p></article>';
 
@@ -1061,7 +1167,8 @@ function buildResult(){
 
   /* ④ 五行 */
   html+='<article class="rcard"><span class="rnum">READING 04</span><h3>五行から見る体質ヒント</h3>'
-    +'<p class="rsub">主となる五行：'+me.el+'の気（好きな色・食べ物・落ち着く場所から読み取りました）</p>'
+    +'<p class="rsub">主となる五行：'+me.el+'の気（生年月日から導いた本命星「'+honmei.name+'」）</p>'
+    +'<p>五行は、生年月日から導いた本命星をもとに読み解いています。ちなみに、好きな色・食べ物・落ち着く場所からは「'+likeMe.el+'の気」に惹かれている様子も見えます。本来の気質は「'+me.el+'」、今の心が求めているのは「'+likeMe.el+'」——その両方を知ることが、整え方のヒントになりそうです。</p>'
     +'<p>'+gyo.body+'</p>'
     +'<div class="mini-cols">'
     +'<div class="mini-box"><b>食のヒント</b><p>'+gyo.food+'</p></div>'
@@ -1084,6 +1191,14 @@ function buildResult(){
     +'<p>'+WANT_READING[state.want]+'</p>'
     +'<p>'+DISTANCE_READING[state.distance]+'</p>'
     +'<p>追い風のテーマは「'+num.theme+'×'+me.el+'の気」。'+zodiac.name+'の'+zodiac.key+'を土台に、今は無理に大きく動くより、追い風の方向へ小さく舵を切ってみるのが良さそうな時期かもしれません。休日の過ごし方として選んだ「'+state.holiday+'」も、その小さな舵切りのひとつになりそうです。よかったら近いうちに、予定へそっと入れてみてくださいね。</p></article>';
+
+
+  /* ⑥-2 個人年・今日の数字（試作追加） */
+  html+='<article class="rcard"><span class="rnum">YEAR &amp; TODAY</span><h3>今年の流れと、今日の数字</h3>'
+    +'<p class="rsub">個人年 '+pn.year+'「'+pyInfo.theme+'」／'+pn.today+'の数字は '+pn.day+'</p>'
+    +'<p>'+pyInfo.text+'</p>'
+    +'<p>ライフパスナンバー '+lp+' が「一生のテーマ」なら、個人年は「今年のテーマ」。'+esc(displayName)+'さんの今年は「'+pyInfo.theme+'」の流れの中にいます。今の気分として選んだ「'+state.mood+'」と重ねてみると、今年の過ごし方のヒントが見えてくるかもしれません。</p>'
+    +'<p>今日の数字 '+pn.day+' は、'+pn.today+'という一日だけの小さな追い風。数字 '+pn.day+' のテーマ「'+(NUMBERS[pn.day]?NUMBERS[pn.day].theme:"")+'」を、今日の小さな物差しにしてみてください。</p></article>';
 
   /* ⑦ ケア提案 */
   html+='<article class="rcard"><span class="rnum">READING 07</span><h3>整えたいことへのケア提案</h3>'
@@ -1110,7 +1225,7 @@ function buildResult(){
     +'<p>'+moodNote+'</p></section>';
 
   /* ⑩ 一言 */
-  html+='<section class="one-word"><img src="assets/minifuji-fortune.png" alt="ミニふじくん" /><h3>ミニふじくんからの一言</h3>'
+  html+='<section class="one-word"><img src="assets/minifuji-wink.webp" alt="ウインクするミニふじくん" /><h3>ミニふじくんからの一言</h3>'
     +'<p>'+esc(displayName)+'さん、最後まで答えてくれてありがとう。'+zodiac.name+'の'+zodiac.key+'と、数字'+lp+'の「'+num.theme+'」を持つあなたは、芯の強い人のようです。最近感じている気持ちの揺れも、からだの疲れも、あなたがここまで頑張ってきた証拠です。どうか、その頑張りを認めてあげてくださいね。まずは温かい飲み物を一杯、そして深呼吸をひとつ。からだが整ってくると、心も少しずつついてきてくれるはず。ぼくはいつでも、ここで待っているからね。</p></section>';
 
   /* 締め：アファメーション（宣言形の一文を、3回唱える） */
@@ -1300,6 +1415,158 @@ mainBtn.addEventListener("click", function () {
     try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
     window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
   });
+})();
+</script>
+
+<script>
+/* 結果表示後にカードへ色・ミニふじくん・折りたたみを付ける試作 */
+(function(){
+  var MASCOT='assets/minifuji-wink-anim.webp';
+  var CARD_MASCOTS=['assets/minifuji-wink-card1.webp','assets/minifuji-wink-card2.webp','assets/minifuji-wink-card3.webp','assets/minifuji-wink-card4.webp','assets/minifuji-wink-card5.webp','assets/minifuji-wink-card6.webp'];
+  function decorate(){
+    var body=document.getElementById('result-body');
+    if(!body || body.dataset.decorated) return;
+    var cards=body.querySelectorAll('.rcard');
+    if(!cards.length) return;
+    body.dataset.decorated='1';
+    var sum=body.querySelector('.summary-card');
+    if(sum && !sum.querySelector('.summary-mascot')){
+      var im=document.createElement('img'); im.className='summary-mascot'; im.src=MASCOT; im.alt='ミニふじくん';
+      sum.appendChild(im);
+    }
+    cards.forEach(function(card,i){
+      card.classList.add('theme-'+(i%6));
+      var h=card.querySelector('h3');
+      if(h && !h.querySelector('.card-mascot')){
+        var im=document.createElement('img'); im.className='card-mascot'; im.src=CARD_MASCOTS[i%CARD_MASCOTS.length]; im.alt='';
+        h.insertBefore(im,h.firstChild);
+      }
+      var ps=card.querySelectorAll(':scope > p');
+      if(ps.length>2){
+        for(var j=2;j<ps.length;j++) ps[j].classList.add('foldable');
+        card.classList.add('collapsed');
+        var btn=document.createElement('button'); btn.type='button'; btn.className='more-btn';
+        btn.textContent='もっと読む ▾';
+        btn.addEventListener('click',function(){
+          var open=card.classList.toggle('collapsed');
+          btn.textContent=open?'もっと読む ▾':'閉じる ▴';
+        });
+        card.appendChild(btn);
+      }
+    });
+  }
+  var obs=new MutationObserver(decorate);
+  obs.observe(document.body,{childList:true,subtree:true});
+  decorate();
+})();
+</script>
+<script>
+/* おすすめコース試作: 押した人だけに2パターン表示 */
+(function(){
+  var REC={
+    "男性":{
+      body:{full:{id:"C01",name:"メンズアロマ",time:120,price:14500,vi:1,opt:{id:"O04",name:"炭酸ヘッドセラピー",price:1500}},
+            light:{id:"C07",name:"リラックス整体",time:60,price:7000,vi:0}},
+      head:{full:{id:"C01",name:"メンズアロマ",time:90,price:12000,vi:0,opt:{id:"O05",name:"スペシャルヘッドセラピー",price:3500}},
+            light:{id:"C07",name:"リラックス整体",time:60,price:7000,vi:0,opt:{id:"O04",name:"炭酸ヘッドセラピー",price:1500}}},
+      leg:{full:{id:"C06",name:"リラックスセット",time:120,price:11000,vi:1},
+           light:{id:"C08",name:"リフレクソロジー",time:60,price:8000,vi:0}},
+      skin:{full:{id:"C12",name:"スペシャルフェイシャル",time:60,price:12500,vi:0},
+            light:{id:"C11",name:"ベーシックフェイシャル",time:60,price:8500,vi:0}}
+    },
+    "女性":{
+      body:{full:{id:"C19",name:"リラックスセット",time:120,price:11000,vi:1,opt:{id:"O18",name:"炭酸ヘッドセラピー",price:1500}},
+            light:{id:"C20",name:"リラックス整体",time:60,price:7000,vi:0}},
+      head:{full:{id:"C19",name:"リラックスセット",time:90,price:9500,vi:0,opt:{id:"O19",name:"スペシャルヘッドセラピー",price:3500}},
+            light:{id:"C20",name:"リラックス整体",time:60,price:7000,vi:0,opt:{id:"O18",name:"炭酸ヘッドセラピー",price:1500}}},
+      leg:{full:{id:"C19",name:"リラックスセット",time:120,price:11000,vi:1,opt:{id:"O21",name:"超音波レッグケア",price:3000}},
+           light:{id:"C21",name:"リフレクソロジー",time:60,price:8000,vi:0,opt:{id:"O20",name:"ホットリフレクソロジー",price:1500}}},
+      skin:{full:{id:"C24",name:"シンデレラリラックス",time:180,price:22000,vi:0},
+            light:{id:"C27",name:"シンデレラフェイシャル",time:60,price:12500,vi:0}}
+    }
+  };
+  function cat(focus){
+    if(focus==="目の疲れ・頭の重さ"||focus==="眠りの浅さ") return "head";
+    if(focus==="脚のむくみ・だるさ") return "leg";
+    if(focus==="肌のゆらぎ・くすみ") return "skin";
+    return "body";
+  }
+  function yen(n){ return "¥"+n.toLocaleString(); }
+  function card(tag,r,reason,gender){
+    var total=r.price+(r.opt?r.opt.price:0);
+    var url="https://selfeelshinjuku.github.io/yoyaku2/?g="+encodeURIComponent(gender)
+      +"&c="+r.id+":"+r.vi+(r.opt?"&o="+r.opt.id:"");
+    return '<article class="rec-card"><span class="rec-tag">'+tag+'</span>'
+      +'<h4>'+r.name+' '+r.time+'分</h4>'
+      +(r.opt?'<p>＋ '+r.opt.name+'</p>':'')
+      +'<p>'+reason+'</p>'
+      +'<p class="rec-price">'+r.time+'分 ／ '+yen(total)+'</p>'
+      +'<a class="rec-btn" href="'+url+'" target="_blank" rel="noopener">この内容で予約フォームへ</a></article>';
+  }
+  /* 料金・コース名・オプションは予約マスター連動（取れない時は上の静的値で表示） */
+  var MASTER_URL="https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+  var masterPromise=null;
+  function loadMaster(){
+    if(masterPromise) return masterPromise;
+    masterPromise=new Promise(function(resolve){
+      var done=false;
+      function finish(v){ if(!done){ done=true; resolve(v); } }
+      setTimeout(function(){ finish(null); },4000);
+      try{
+        fetch(MASTER_URL).then(function(res){ return res.json(); })
+          .then(function(data){ finish(data&&data.courses?data:null); })
+          .catch(function(){ finish(null); });
+      }catch(e){ finish(null); }
+    });
+    return masterPromise;
+  }
+  function resolveRec(r,gender,master){
+    if(!master) return r;
+    var course=null;
+    (master.courses||[]).forEach(function(c){ if(c.id===r.id&&c.gender===gender) course=c; });
+    if(!course) return r;
+    var vi=-1;
+    (course.variants||[]).forEach(function(v,i){ if(Number(v.time)===Number(r.time)) vi=i; });
+    if(vi<0) return r;
+    var out={id:r.id,name:course.name,time:r.time,price:Number(course.variants[vi].price),vi:vi};
+    if(r.opt){
+      var opt=null;
+      (master.options||[]).forEach(function(o){ if(o.id===r.opt.id&&o.gender===gender) opt=o; });
+      var ok=opt&&(opt.targets==="all"||(Array.isArray(opt.targets)&&opt.targets.indexOf(course.name)>=0));
+      if(ok) out.opt={id:opt.id,name:opt.name,price:Number(opt.price)};
+    }
+    return out;
+  }
+  loadMaster();
+  var btn=document.getElementById('recommend-open');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+    Promise.race([loadMaster(),new Promise(function(res){ setTimeout(function(){ res(null); },800); })])
+      .then(function(master){ showRec(master); });
+  });
+  function showRec(master){
+    var box=document.getElementById('rec-patterns');
+    var gender=(typeof state!=="undefined")?state.gender:"";
+    var focus=(typeof state!=="undefined")?state.focus:"";
+    var mood=(typeof state!=="undefined")?state.mood:"";
+    if(!REC[gender]){
+      box.innerHTML='<p>コースは男性用・女性用に分かれているため、コンシェルジュ案内から選ぶのがおすすめです。</p>'
+        +'<a class="rec-btn" href="https://selfeel.net/concierge.html" target="_blank" rel="noopener">コンシェルジュ案内へ</a>';
+    }else{
+      var base=REC[gender][cat(focus)];
+      var r={full:resolveRec(base.full,gender,master),light:resolveRec(base.light,gender,master)};
+      var heavy=["がんばりすぎかも","誰にも言えず抱え込み気味","頭の中がいっぱい"].indexOf(mood)>=0;
+      box.innerHTML=
+        card("しっかり整える",r.full,"「"+focus+"」が気になると答えたあなたへ。"+(heavy?"今の気分も考えると、少し長めに時間を取るのが合いそうです。":"全身をゆっくり整える、満足度の高い組み合わせです。"),gender)
+        +card("気軽に試す",r.light,"まずは短めに試したい日や、予定の合間にも。物足りなければ、次回長めにするのもおすすめです。",gender)
+        +'<p class="rec-note">予約フォームでは、コースが選ばれた状態で開きます。変更も自由にできますので、ご安心ください。</p>';
+    }
+    box.classList.add('open');
+    btn.style.display='none';
+  }
+  var m=document.getElementById('recommend-mascot');
+  var one=document.querySelector('.one-word img');
+  /* アイコンはコンシェルジュ服装で固定 */
 })();
 </script>
 </body>
